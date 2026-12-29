@@ -15,9 +15,12 @@
   Google AdSense 삽입 안내 (승인 후)
   1) head 안에 AdSense 공용 로더 스크립트 1줄을 넣으세요.
      (pagead2.googlesyndication.com 의 adsbygoogle.js, client=ca-pub-본인ID)
-  2) 본문의 .ad-slot 자리표시 div 3곳(상단/본문/하단)을
+  2) 본문의 .ad-slot 자리표시 div 2곳(중간/하단)을
      AdSense 광고 단위 코드(ins.adsbygoogle 요소)로 교체하세요.
-     각 슬롯 바로 위에도 개별 주석을 달아 두었습니다.
+     상단에는 광고를 두지 않습니다. 각 슬롯 바로 위에도 개별 주석을 달아 두었습니다.
+     현재는 수익화 전이라 두 슬롯 모두 숨겨 둔 상태입니다(hidden 속성 +
+     .ad-slot의 display:none). 광고를 켤 때 hidden을 제거하고
+     display:none을 display:flex로 바꾸세요.
   3) 자체 도메인 연결 후 ads.txt를 루트에 올리면 승인·수익 정산이 수월합니다.
   ============================================================
 -->
@@ -60,14 +63,15 @@
   nav.menu a.blog-link{background:var(--yellow);color:#4a3600}
   nav.menu a.blog-link:hover{background:#ffd34d}
 
-  /* ---------- 광고 슬롯 자리표시 ---------- */
+  /* ---------- 광고 슬롯 자리표시 (중간·하단만, 수익화 전까지 숨김) ---------- */
+  /* 광고를 켤 때: 아래 display:none을 display:flex로 바꾸고 각 슬롯의 hidden 속성을 제거하세요. */
   .ad-slot{
+    display:none;
     border:2px dashed #b9d8c2;border-radius:14px;background:#fbfefb;color:#8aa894;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    flex-direction:column;align-items:center;justify-content:center;gap:2px;
     text-align:center;padding:18px 12px;font-size:.85rem;font-weight:600;
   }
   .ad-slot small{font-weight:500;color:#a7bfae}
-  .ad-top{margin:18px 0 0;min-height:96px}
   .ad-mid{margin:8px 0;min-height:120px}
   .ad-bottom{margin:8px 0 0;min-height:96px}
 
@@ -252,12 +256,6 @@
 
 <main class="wrap" id="home">
 
-  <!-- ===== AdSense 상단 슬롯: 승인 후 아래 div를 광고 단위 코드로 교체 ===== -->
-  <div class="ad-slot ad-top" id="ad-top" aria-hidden="true">
-    광고 슬롯 · 상단
-    <small>Google AdSense 승인 후 이 자리에 광고 코드가 들어갑니다</small>
-  </div>
-
   <!-- ===== 홈 / 히어로 ===== -->
   <div class="hero">
     <div>
@@ -360,9 +358,9 @@
     <p class="note">새 글은 블로그에 먼저 올라갑니다. <a href="https://blog.naver.com/gaekocathy" target="_blank" rel="noopener">블로그 홈에서 최신 글 보기 ↗</a></p>
   </section>
 
-  <!-- ===== AdSense 본문 슬롯: 승인 후 아래 div를 광고 단위 코드로 교체 ===== -->
-  <div class="ad-slot ad-mid" id="ad-mid" aria-hidden="true">
-    광고 슬롯 · 본문
+  <!-- ===== AdSense 중간 슬롯 (수익화 전까지 숨김): 승인 후 hidden 제거하고 아래 div를 광고 단위 코드로 교체 ===== -->
+  <div class="ad-slot ad-mid" id="ad-mid" aria-hidden="true" hidden>
+    광고 슬롯 · 중간
     <small>Google AdSense 승인 후 이 자리에 광고 코드가 들어갑니다</small>
   </div>
 
@@ -528,8 +526,8 @@
     </div>
   </section>
 
-  <!-- ===== AdSense 하단 슬롯: 승인 후 아래 div를 광고 단위 코드로 교체 ===== -->
-  <div class="ad-slot ad-bottom" id="ad-bottom" aria-hidden="true">
+  <!-- ===== AdSense 하단 슬롯 (수익화 전까지 숨김): 승인 후 hidden 제거하고 아래 div를 광고 단위 코드로 교체 ===== -->
+  <div class="ad-slot ad-bottom" id="ad-bottom" aria-hidden="true" hidden>
     광고 슬롯 · 하단
     <small>Google AdSense 승인 후 이 자리에 광고 코드가 들어갑니다</small>
   </div>
