@@ -1,800 +1,799 @@
 <!doctype html>
-<html lang="ko">
-<head>
-  <meta
-    name="google-site-verification"
-    content="51VoJLJRxcBnBdWuHU_xvoyocP09pzRWsoukbijFjPY">
-  <script
-    async
-    src="https://www.googletagmanager.com/gtag/js?id=G-C6SYV3WQWL">
-  </script>
-  <script>
-    window.dataLayer=window.dataLayer||[];
-    function
-      gtag(){dataLayer.push(arguments);}
-    gtag('js',new
-         Date());
-    gtag('config','G-C6SYV3WQWL');
-  </script>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
-<meta name="description" content="돈 냄새를 잘 맡는 도마뱀 게코, GAEkoCASH. 투자 원칙·경제 핫이슈 아카이브와 복리·적립식·리밸런싱 계산기, 백테스트 뷰어를 모은 도구 허브입니다. 글의 메인은 네이버 블로그입니다." />
-<meta property="og:title" content="GAEkoCASH — 돈 냄새를 잘 맡는 도마뱀 게코" />
-<meta property="og:description" content="투자 원칙과 경제 핫이슈, 그리고 직접 돌려보는 계산기와 백테스트. 메인은 블로그, 웹은 도구·아카이브 허브." />
-<meta property="og:type" content="website" />
-<link rel="icon" href="data:," />
-<title>GAEkoCASH — 돈 냄새를 잘 맡는 도마뱀 게코</title>
-<!--
-  ============================================================
-  Google AdSense 삽입 안내 (승인 후)
-  1) head 안에 AdSense 공용 로더 스크립트 1줄을 넣으세요.
-     (pagead2.googlesyndication.com 의 adsbygoogle.js, client=ca-pub-본인ID)
-  2) 본문의 .ad-slot 자리표시 div 2곳(중간/하단)을
-     AdSense 광고 단위 코드(ins.adsbygoogle 요소)로 교체하세요.
-     상단에는 광고를 두지 않습니다. 각 슬롯 바로 위에도 개별 주석을 달아 두었습니다.
-     현재는 수익화 전이라 두 슬롯 모두 숨겨 둔 상태입니다(hidden 속성 +
-     .ad-slot의 display:none). 광고를 켤 때 hidden을 제거하고
-     display:none을 display:flex로 바꾸세요.
-  3) 자체 도메인 연결 후 ads.txt를 루트에 올리면 승인·수익 정산이 수월합니다.
-  ============================================================
--->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAEkoCASH — 실전투자전략 · 전략별 백테스트</title>
+<meta name="google-site-verification" content="51VoJLJRxcBnBdWuHU_xvoyocP09pzRWsoukbijFjPY">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C6SYV3WQWL">
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-C6SYV3WQWL');</script>
+<meta name="description" content="돈 냄새를 잘 맡는 도마뱀 게코. 투자원칙을 만져보고, 실전투자전략 30개를 열어보고, 자산배분을 조합해 백테스트하는 GAEkoCASH 최종 종착지.">
 <style>
-  :root{
-    --bg:#f4fbf2; --paper:#ffffff; --ink:#17301f; --muted:#5a7263;
-    --green:#1e9e57; --green-deep:#0f6e3c; --green-soft:#e2f5e6;
-    --yellow:#ffc61a; --yellow-soft:#fff3cf;
-    --red:#d64541; --line:#dcecdf; --radius:18px;
-    --shadow:0 10px 30px rgba(15,110,60,.10);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-    line-height:1.65; word-break:keep-all;
-    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  }
-  a{color:var(--green-deep)}
-  button,input,select{min-height:2.5rem;font:inherit}
-  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+:root{--ink:#0b1220;--ink2:#1e293b;--mut:#64748b;--line:#e2e8f0;--bg:#f4f6f8;--card:#fff;--grn:#00a651;--grn2:#00c853;--red:#e5484d;--amb:#f5a623;--navy:#0a1628;--navy2:#10233f;--rad:18px;--sh:0 6px 24px rgba(11,18,32,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:50;background:rgba(10,22,40,.94);backdrop-filter:blur(10px);color:#fff}
+.nav{display:flex;align-items:center;gap:30px;height:62px}
+.logo{font-weight:900;font-size:21px;letter-spacing:-.5px;display:flex;align-items:center;gap:9px}
+.logo .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--grn2),#007a3d);display:grid;place-items:center;font-size:16px}
+.logo span{color:var(--grn2)}
+.nav nav{display:flex;gap:24px;font-weight:600;font-size:15px;color:#cbd5e1}
+.nav nav a:hover{color:#fff}
+.nav .cta{margin-left:auto;background:var(--grn2);color:#04150a;font-weight:800;padding:9px 18px;border-radius:999px;font-size:14px}
+/* HERO */
+.hero{background:radial-gradient(900px 480px at 85% -10%,#14532d 0%,transparent 55%),radial-gradient(700px 420px at -10% 110%,#1d3a5f 0%,transparent 55%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;padding:64px 22px 56px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(0,200,83,.14);border:1px solid rgba(0,200,83,.4);color:#7ee2a8;font-weight:700;font-size:13px;padding:6px 13px;border-radius:999px}
+.hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.12;letter-spacing:-1.5px;margin:18px 0 14px}
+.hero h1 em{font-style:normal;color:var(--grn2)}
+.hero p.lead{color:#b6c4d8;font-size:17px;line-height:1.65;margin:0 0 26px;max-width:540px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:12px;font-weight:800;font-size:15px;border:0}
+.btn.g{background:var(--grn2);color:#04150a}.btn.o{background:transparent;color:#fff;border:1px solid #3b5878}
+.hero-stats{display:flex;gap:34px;margin-top:36px;flex-wrap:wrap}
+.hero-stats b{font-size:26px;display:block;letter-spacing:-.5px}
+.hero-stats span{color:#8fa3bd;font-size:13px}
+.dash{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:20px;backdrop-filter:blur(6px)}
+.dash-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.dash-head b{font-size:15px}.dash-head span{font-size:12px;color:#8fa3bd}
+.dash-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.dash-kpis div{background:rgba(255,255,255,.06);border-radius:12px;padding:11px 13px}
+.dash-kpis b{font-size:19px;display:block}.dash-kpis span{font-size:11.5px;color:#8fa3bd}
+.up{color:#2ee06f}.dn{color:#ff7a7e}
+.progress{margin-top:16px}.progress .bar{height:9px;background:rgba(255,255,255,.13);border-radius:99px;overflow:hidden}
+.progress .fill{height:100%;background:linear-gradient(90deg,var(--grn),var(--grn2));border-radius:99px;transition:width 1s}
+.progress p{font-size:13px;color:#aebfd6;margin:8px 0 0}
+section{padding:56px 0 8px}
+.sec-head{display:flex;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.sec-head h2{font-size:clamp(25px,3vw,33px);letter-spacing:-1px;margin:0}
+.sec-head .sub{color:var(--mut);margin:5px 0 0;font-size:15px}
+.sec-head .more{margin-left:auto;font-weight:800;color:var(--grn);font-size:14px}
+.kicker{color:var(--grn);font-weight:900;font-size:13px;letter-spacing:1.5px}
+/* PRINCIPLES */
+.prin-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.prin{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:26px;box-shadow:var(--sh)}
+.prin .no{font-size:13px;font-weight:900;color:var(--grn);letter-spacing:1px}
+.prin h3{font-size:22px;letter-spacing:-.6px;margin:7px 0 9px;line-height:1.3}
+.prin p{color:#475569;line-height:1.65;margin:0 0 14px;font-size:15px}
+.prin ul{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:7px}
+.prin li{font-size:14px;color:var(--ink2);padding-left:22px;position:relative}
+.prin li::before{content:"✓";position:absolute;left:0;color:var(--grn);font-weight:900}
+.tool{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:17px}
+.tool h4{margin:0 0 4px;font-size:14px}.tool small{color:var(--mut);line-height:1.5;display:block}
+.ctl{margin-top:13px}.ctl label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:5px}
+.ctl label output{color:var(--grn);font-weight:900}
+input[type=range]{width:100%;accent-color:var(--grn);height:26px;margin:0}
+.big-result{font-size:25px;font-weight:900;letter-spacing:-.6px;margin-top:12px}
+.big-result span{color:var(--grn)}
+.mini-bars{display:flex;align-items:end;gap:5px;height:74px;margin-top:12px}
+.mini-bars i{flex:1;background:linear-gradient(180deg,var(--grn2),var(--grn));border-radius:4px 4px 0 0;min-height:3px;transition:height .25s}
+.mini-bars i.neg{background:linear-gradient(180deg,#ff8a8e,var(--red))}
+.blog-link{display:inline-block;margin-top:16px;font-weight:800;color:var(--grn);font-size:14px}
+.soon{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.soon div{border:1.5px dashed #cbd5e1;border-radius:var(--rad);padding:20px;color:var(--mut);background:rgba(255,255,255,.55)}
+.soon b{color:var(--ink2);display:block;margin-bottom:5px}
+/* MARKET */
+.market-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;color:var(--ink2)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.market-tools{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap}
+.market-tools input,.market-tools select{border:1px solid #cbd5e1;border-radius:11px;padding:9px 13px;font:inherit;font-size:14px;background:#fff}
+.market-meta{color:var(--mut);font-size:13.5px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:20px;box-shadow:var(--sh);position:relative;transition:transform .15s,box-shadow .15s;text-align:left;width:100%}
+.scard:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(11,18,32,.12)}
+.scard .top{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.badge{display:inline-block;background:#dcf7e7;color:#06703c;font-weight:800;font-size:11.5px;padding:4px 10px;border-radius:999px}
+.badge.lock{background:#eef2f7;color:#64748b}.badge.prev{background:#fff3d6;color:#92600a}
+.scard h3{margin:11px 0 5px;font-size:19px;letter-spacing:-.4px}
+.scard .desc{color:var(--mut);font-size:13.5px;line-height:1.55;margin:0 0 12px;min-height:42px}
+.alloc-line{display:flex;height:8px;border-radius:99px;overflow:hidden;margin-bottom:13px}
+.alloc-line i{display:block;height:100%}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#f8fafc;border:1px solid #eef2f7;border-radius:12px;padding:11px 6px;text-align:center}
+.metrics b{display:block;font-size:15.5px;letter-spacing:-.3px}.metrics span{font-size:10.5px;color:var(--mut)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tags i{font-style:normal;font-size:11.5px;background:#f1f5f9;color:#475569;padding:3px 9px;border-radius:99px;font-weight:600}
+.scard.locked .veil{filter:blur(3.5px);opacity:.55;pointer-events:none}
+.lock-ico{position:absolute;right:18px;top:16px;font-size:19px}
+.open-hint{margin-top:13px;font-weight:800;color:var(--grn);font-size:13.5px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:44px 0;background:#fff;border:1px dashed #cbd5e1;border-radius:var(--rad)}
+/* BACKTEST */
+.bt-shell{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);overflow:hidden}
+.bt{display:grid;grid-template-columns:330px 1fr}
+.bt-side{border-right:1px solid var(--line);padding:24px;background:#fbfcfd}
+.bt-side h3{margin:0 0 4px;font-size:17px}.bt-side .hint{color:var(--mut);font-size:12.5px;line-height:1.55;margin:0 0 14px}
+.presets{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+.preset{border:1px solid #cbd5e1;background:#fff;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:700}
+.preset.on{background:var(--grn);border-color:var(--grn);color:#fff}
+.alloc-ctl label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.alloc-ctl .sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+.alloc-ctl output{margin-left:auto;color:var(--ink);font-weight:900}
+.seg{display:flex;background:#eef2f7;border-radius:11px;padding:3px;gap:3px;margin-top:6px}
+.seg button{flex:1;border:0;background:transparent;padding:8px 2px;border-radius:8px;font-weight:700;font-size:13px;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 5px rgba(0,0,0,.12)}
+.bt-main{padding:24px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:18px}
+.kpi{background:#f8fafc;border:1px solid #eef2f7;border-radius:14px;padding:14px 16px}
+.kpi span{color:var(--mut);font-size:12px;font-weight:700;display:block}
+.kpi b{font-size:23px;letter-spacing:-.6px;display:block;margin-top:3px}
+.kpi small{color:var(--mut);font-size:11.5px}
+.chart-block{margin-top:16px}.chart-block h4{margin:0 0 2px;font-size:15px}
+.chart-block p{margin:0 0 8px;color:var(--mut);font-size:12.5px}
+.chart-wrap{position:relative}
+canvas.chart{width:100%;height:auto;display:block}
+.tooltip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:7px 11px;border-radius:9px;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5}
+.years{display:flex;gap:4px;align-items:end;height:118px;margin-top:6px}
+.year{flex:1;text-align:center;font-size:10px;color:var(--mut);min-width:0}
+.year .bar{border-radius:4px 4px 0 0;margin:0 auto 4px;width:78%}
+.year b{display:block;font-size:10.5px;color:var(--ink2)}
+.table-scroll{overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;background:#fff;min-width:640px}
+th,td{padding:11px 12px;text-align:right;border-bottom:1px solid #eef2f7;font-size:14px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{background:#f8fafc;color:#475569;font-size:12.5px}
+tr.me td{background:#f0fdf4;font-weight:700}
+.pos{color:var(--grn);font-weight:800}.neg{color:var(--red);font-weight:800}
+details.method{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+details.method summary{font-weight:800;cursor:pointer}
+details.method li{color:#475569;font-size:13.5px;line-height:1.7}
+/* ARCHIVE */
+.archive{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.acard{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:20px;box-shadow:var(--sh)}
+.acard time{color:var(--mut);font-size:12.5px;font-weight:700}
+.acard h3{font-size:16.5px;line-height:1.45;margin:8px 0 12px;letter-spacing:-.3px}
+.acard a{color:var(--grn);font-weight:800;font-size:13.5px}
+footer{margin-top:64px;background:var(--navy);color:#93a7c2;padding:38px 0 92px;font-size:13px;line-height:1.75}
+footer b{color:#fff}
+.mobile-nav{display:none}
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(6,12,24,.62);z-index:90;display:none;align-items:flex-end;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:#fff;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:28px}
+.modal h3{font-size:25px;letter-spacing:-.7px;margin:8px 0 6px}
+.modal .desc{color:#475569;line-height:1.65}
+.modal-x{float:right;border:0;background:#f1f5f9;width:36px;height:36px;border-radius:50%;font-size:16px;font-weight:800}
+.modal h4{margin:22px 0 10px;font-size:16px}
+.alloc-rows{display:grid;gap:9px}
+.alloc-row{display:grid;grid-template-columns:110px 1fr 52px;gap:12px;align-items:center;font-size:14px;font-weight:700}
+.alloc-row .track{height:11px;background:#eef2f7;border-radius:99px;overflow:hidden}
+.alloc-row .track i{display:block;height:100%;border-radius:99px}
+.steps{counter-reset:s;display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;padding-left:40px;position:relative;color:#334155;line-height:1.6;font-size:14.5px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+@media(min-width:761px){.modal-bg{align-items:center;padding:22px}.modal{border-radius:24px}}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr;padding-top:44px}.grid{grid-template-columns:1fr 1fr}.bt{grid-template-columns:1fr}.bt-side{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:680px){
+ .nav nav{display:none}.wrap{padding:0 15px}.hero .wrap{padding:38px 15px 42px}
+ .prin-grid,.soon,.archive{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
+ .kpis{grid-template-columns:1fr 1fr}.dash-kpis b{font-size:16px}
+ .market-tools{margin-left:0;width:100%}.market-tools input{flex:1}
+ section{padding-top:42px}.modal{padding:22px 18px}
+ .mobile-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+ .mobile-nav a{flex:1;text-align:center;font-size:11.5px;font-weight:800;color:var(--mut);padding:5px 0}
+ .mobile-nav a i{display:block;font-style:normal;font-size:19px;margin-bottom:2px}
+}
+.factor-select{width:100%;border:1px solid #cbd5e1;border-radius:11px;padding:10px 12px;font:inherit;font-weight:700;background:#fff}
+.factor-box{border:1px solid #bbf7d0;background:#f0fdf4;border-radius:16px;padding:14px;margin:14px 0}
+.factor-box h4{margin:0 0 6px;font-size:14px}.factor-box p{margin:0 0 10px;color:var(--mut);font-size:12.5px;line-height:1.55}
+.factor-box select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:9px 11px;font:inherit;background:#fff}
+.factor-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.factor-tags i{font-style:normal;background:#dcfce7;color:#166534;border-radius:999px;padding:4px 8px;font-size:11.5px;font-weight:800}
 
-  /* ---------- 상단 내비 ---------- */
-  header.top{
-    position:sticky;top:0;z-index:20;background:rgba(244,251,242,.92);
-    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
-  }
-  .top-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
-  .brand .cash{color:var(--green)}
-  .brand svg{flex:none}
-  nav.menu{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
-  nav.menu a{
-    text-decoration:none;color:var(--ink);font-weight:700;font-size:.95rem;
-    padding:8px 12px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center;
-  }
-  nav.menu a:hover{background:var(--green-soft)}
-  nav.menu a.blog-link{background:var(--yellow);color:#4a3600}
-  nav.menu a.blog-link:hover{background:#ffd34d}
+/* SPA pages */
+.page{display:none}.page.on{display:block}
+nav a.on{color:#00a651}
+.mobile-nav a.on{color:#00a651}
+.article-list{display:flex;flex-direction:column;gap:10px}
+.article-row{display:flex;gap:16px;align-items:baseline;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit}
+.article-row time{flex:0 0 92px;color:var(--mut);font-size:13px;font-weight:700}
+.article-row b{flex:1}
+.article-row span{color:var(--mut);font-size:12.5px}
+.back-link{display:inline-block;margin:24px 0 4px;font-weight:800;color:#00a651;text-decoration:none}
+.detail-head{margin:8px 0 18px}
+@media(max-width:640px){.article-row{flex-wrap:wrap}.article-row time{flex-basis:auto}}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="logo" href="#/home"><span class="dot">🦎</span>GAEko<span>CASH</span></a>
+<nav><a href="#/home" data-nav="home">홈</a><a href="#/principles" data-nav="principles">투자원칙</a><a href="#/strategies" data-nav="strategies">실전투자전략</a><a href="#/articles" data-nav="articles">아티클</a></nav>
+<a class="cta" href="https://blog.naver.com/gaekocathy" target="_blank" rel="noopener">블로그 연재 →</a>
+</div></header>
 
-  /* ---------- 광고 슬롯 자리표시 (중간·하단만, 수익화 전까지 숨김) ---------- */
-  /* 광고를 켤 때: 아래 display:none을 display:flex로 바꾸고 각 슬롯의 hidden 속성을 제거하세요. */
-  .ad-slot{
-    display:none;
-    border:2px dashed #b9d8c2;border-radius:14px;background:#fbfefb;color:#8aa894;
-    flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    text-align:center;padding:18px 12px;font-size:.85rem;font-weight:600;
-  }
-  .ad-slot small{font-weight:500;color:#a7bfae}
-  .ad-mid{margin:8px 0;min-height:120px}
-  .ad-bottom{margin:8px 0 0;min-height:96px}
+<div class="hero" id="top"><div class="wrap">
+<div>
+<span class="eyebrow">🦎 돈 냄새를 잘 맡는 도마뱀 게코</span>
+<h1>전략을 고르고,<br><em>직접 만져보며</em> 검증하세요</h1>
+<p class="lead">여기는 블로그로 보내는 페이지가 아니라 GAEkoCASH의 최종 종착지입니다. 투자원칙의 효과를 슬라이더로 확인하고, 실전투자전략 30개를 카드로 열어보며, 전략마다 다르게 설계된 팩터로 백테스트까지 한곳에서 합니다.</p>
+<div class="hero-cta"><a class="btn g" href="#/strategies">실전투자전략 둘러보기</a><a class="btn o" href="#/principles">투자원칙 보기</a></div>
+<div class="hero-stats">
+<div><b>30개</b><span>실전투자전략 카드</span></div>
+<div><b id="statOpen">2개</b><span>미리보기 오픈</span></div>
+<div><b>전략별</b><span>팩터 설계 백테스트</span></div>
+<div><b>0원</b><span>전부 무료</span></div>
+</div></div>
+<div class="dash" aria-label="전략 대시보드 미리보기">
+<div class="dash-head"><b>대표 전략 · 클래식 60/40</b><span>샘플 시뮬레이션</span></div>
+<canvas class="chart" id="heroChart" width="760" height="280"></canvas>
+<div class="dash-kpis">
+<div><span>연복리 CAGR</span><b class="up" id="heroCagr">-</b></div>
+<div><span>최대 낙폭 MDD</span><b class="dn" id="heroMdd">-</b></div>
+<div><span>샤프 비율</span><b id="heroSharpe">-</b></div>
+</div>
+<div class="progress"><div class="bar"><div class="fill" id="openFill" style="width:7%"></div></div>
+<p>실전투자전략 오픈 현황 <b style="color:#fff" id="openText">2 / 30</b> — 블로그 연재가 발행될 때마다 카드가 한 개씩 열립니다.</p></div>
+</div>
+</div></div>
 
-  /* ---------- 히어로 ---------- */
-  .hero{padding:44px 0 30px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
-  .hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.18;letter-spacing:-.03em;margin:0 0 14px}
-  .hero h1 .hl{background:linear-gradient(transparent 62%,var(--yellow) 62%)}
-  .hero p.lead{font-size:1.12rem;color:var(--muted);margin:0 0 22px;max-width:34em}
-  .cta-row{display:flex;flex-wrap:wrap;gap:10px}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;
-    padding:12px 20px;border-radius:999px;min-height:48px;border:2px solid transparent;
-  }
-  .btn-primary{background:var(--green);color:#fff}
-  .btn-primary:hover{background:var(--green-deep)}
-  .btn-ghost{background:#fff;color:var(--green-deep);border-color:var(--line)}
-  .btn-ghost:hover{border-color:var(--green)}
-  .hero-art{
-    background:radial-gradient(circle at 30% 25%,#fffbe8,#e2f5e6 70%);
-    border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
-    padding:26px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;
-  }
-  .hero-art .catch{font-weight:900;font-size:1.15rem;letter-spacing:-.01em}
-  .hero-art .sub{color:var(--muted);font-size:.92rem}
-  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
-  .stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
-  .stat b{display:block;font-size:1.35rem;letter-spacing:-.02em}
-  .stat span{color:var(--muted);font-size:.88rem}
+<main class="wrap">
+<section id="principles">
+<div class="sec-head"><div><div class="kicker">PRINCIPLES</div><h2>투자원칙 — 철학을 만져보세요</h2>
+<p class="sub">읽고 끝나는 글이 아닙니다. 원칙마다 효과를 직접 움직여 확인하는 도구를 붙였습니다.</p></div></div>
+<div class="prin-grid">
+<article class="prin"><div class="no">원칙 #1 · Cathy의 투자가이드</div>
+<h3>살아남기 위한 제1의 원칙,<br>분산의 기술</h3>
+<p>수익을 키우는 기술보다 먼저 배울 것은 한 번의 충격에 무너지지 않는 구조입니다. 자산이 서로 다르게 움직일수록 전체 포트폴리오의 흔들림은 줄어듭니다.</p>
+<ul><li>한 종목·한 자산에 전부를 걸지 않는다</li><li>상관관계가 낮은 자산을 섞을수록 효과가 커진다</li><li>분산의 목적은 최고 수익이 아니라 생존과 지속</li></ul>
+<div class="tool"><h4>🧪 분산 효과 시뮬레이터</h4><small>자산 수와 자산 간 상관관계를 바꿔보세요. 변동성 지수가 어떻게 떨어지는지 확인할 수 있습니다. (단순화한 예시)</small>
+<div class="ctl"><label>자산 수 <output id="nVal">5개</output></label><input id="n" type="range" min="1" max="20" value="5"></div>
+<div class="ctl"><label>자산 간 상관관계 <output id="corrVal">0.30</output></label><input id="corr" type="range" min="0" max="100" value="30"></div>
+<div class="big-result">변동성 지수 <span id="risk">-</span></div>
+<div class="mini-bars" id="riskBars"></div><small>막대: 자산 1개부터 20개까지 늘렸을 때의 변동성 지수</small></div>
+<a class="blog-link" href="https://blog.naver.com/gaekocathy/224534433816" target="_blank" rel="noopener">블로그 원문 읽기 →</a>
+</article>
+<article class="prin"><div class="no">원칙 #2 · Cathy의 투자가이드</div>
+<h3>투기하지 말고,<br>당신의 자산을 경영하라</h3>
+<p>텐베거를 쫓는 투기가 아니라, 저위험·중수익 구조를 오래 굴리는 경영입니다. 복리는 수익률보다 시간과 중단하지 않는 태도에 더 크게 반응합니다.</p>
+<ul><li>잃지 않는 구조가 복리의 출발점</li><li>지수·분산으로 시장 평균을 꾸준히 가져간다</li><li>깊은 골짜기를 피하는 것이 높은 봉우리보다 중요</li></ul>
+<div class="tool"><h4>🧪 복리·적립 시뮬레이터</h4><small>초기금 1,000만원 기준. 수익률·기간·월 적립액을 바꿔보세요. (세금·수수료 제외 예시)</small>
+<div class="ctl"><label>연수익률 <output id="rVal">7.0%</output></label><input id="r" type="range" min="0" max="15" step="0.5" value="7"></div>
+<div class="ctl"><label>투자 기간 <output id="yVal">20년</output></label><input id="y" type="range" min="1" max="40" value="20"></div>
+<div class="ctl"><label>월 적립액 <output id="mVal">30만원</output></label><input id="m" type="range" min="0" max="200" step="10" value="30"></div>
+<div class="big-result" id="comp">-</div>
+<div class="mini-bars" id="compBars"></div><small id="compNote">막대: 연도별 자산 규모</small></div>
+<a class="blog-link" href="https://blog.naver.com/gaekocathy/224535884690" target="_blank" rel="noopener">블로그 원문 읽기 →</a>
+</article>
+</div>
+<div class="soon">
+<div><b>원칙 #3 · 준비 중</b>블로그 연재와 함께 원칙 페이지와 전용 도구가 열립니다.</div>
+<div><b>원칙 #4 · 준비 중</b>각 원칙은 철학 → 효과 시각화 → 실전전략 연결 순서로 구성됩니다.</div>
+<div><b>원칙 #5 · 준비 중</b>원칙이 쌓일수록 아래 실전투자전략 카드도 함께 열립니다.</div>
+</div>
+</section>
 
-  /* ---------- 섹션 공통 ---------- */
-  section{padding:44px 0 8px;scroll-margin-top:84px}
-  .sec-head{margin-bottom:20px}
-  .sec-head h2{font-size:clamp(1.5rem,3.4vw,2rem);letter-spacing:-.025em;margin:0 0 6px}
-  .sec-head p{margin:0;color:var(--muted);max-width:44em}
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+<section id="strategies">
+<div class="sec-head"><div><div class="kicker">PRACTICAL STRATEGIES</div><h2>실전투자전략</h2>
+<p class="sub">미리 만들어 둔 30개 카드가 블로그 연재 발행과 함께 한 개씩 열립니다. 백테스트는 공용 계산기가 아니라, 전략이 공개될 때마다 그 전략의 핵심 팩터에 맞춰 따로 설계합니다.</p></div>
+<a class="more" href="https://blog.naver.com/gaekocathy" target="_blank" rel="noopener">연재 블로그 →</a></div>
+<div class="market-bar">
+<div class="chips" id="chips"></div>
+<div class="market-tools">
+<input id="search" type="search" placeholder="전략 검색" aria-label="전략 검색">
+<select id="sort" aria-label="정렬">
+<option value="no">번호순</option><option value="cagr">CAGR 높은순</option>
+<option value="mdd">MDD 낮은순</option><option value="sharpe">샤프 높은순</option>
+<option value="open">열린 카드 먼저</option></select>
+</div></div>
+<p class="market-meta" id="marketMeta"></p>
+<div class="grid" id="cards"></div>
+<p style="color:var(--mut);font-size:12.5px;margin-top:14px">카드의 CAGR·MDD·샤프는 샘플 수익률 기반 시뮬레이션 예시이며 실제 운용 성과가 아닙니다. 잠긴 카드는 블로그 글이 발행되면 순서대로 열리고, 그때 전략별 백테스트 팩터도 함께 공개됩니다.</p>
+</section>
 
-  /* 투자원칙 */
-  .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  .principle{padding:22px}
-  .principle .no{
-    display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
-    border-radius:50%;background:var(--yellow-soft);color:#8a6400;font-weight:900;margin-bottom:10px;
-  }
-  .principle h3{margin:0 0 6px;font-size:1.15rem;letter-spacing:-.01em}
-  .principle p{margin:0;color:var(--muted)}
-  .principle.main-principle{grid-column:1/-1;background:linear-gradient(120deg,#0f6e3c,#1e9e57);color:#fff;border:none}
-  .principle.main-principle p{color:#d8f3e0}
-  .principle.main-principle .no{background:var(--yellow);color:#4a3600}
-  .principle.main-principle a{color:#ffe98a;font-weight:800}
+<section id="strategy-detail" style="display:none">
+<a class="back-link" href="#/strategies">← 실전투자전략 목록</a>
+<div class="detail-head" id="detailHead"></div>
+<div id="detailBacktest"></div>
+</section>
+<section id="backtest">
+<div class="sec-head"><div><div class="kicker">STRATEGY BACKTEST</div><h2>전략별 백테스트</h2>
+<p class="sub">전략마다 검증해야 할 팩터가 다릅니다. 60/40은 비중·리밸런싱·실제 ETF 선택이 핵심이고, 무한매수는 분할 수·종목·매수 방식·매도 목표가 핵심입니다.</p></div></div>
+<div class="bt-shell"><div class="bt">
+<aside class="bt-side">
+<h3>전략별 백테스트 설정</h3>
+<p class="hint">먼저 전략을 고르세요. 선택한 전략에 맞춰 검증 팩터가 바뀝니다. 새 전략이 공개될 때마다 아래 팩터 설계도 그 전략 전용으로 추가됩니다.</p>
+<div class="ctl"><label>백테스트할 전략</label><select id="btStrategy" class="factor-select" aria-label="백테스트할 전략"><option value="allocation">클래식 60/40 · 자산배분형</option><option value="infinite">무한매수 · 분할매수형 (설계 예시)</option></select></div>
+<div id="factorPanel"></div>
+<div id="allocWrap">
+<div class="presets" id="presets"></div>
+<div id="allocCtls"></div>
+<div class="ctl"><label>리밸런싱 주기</label>
+<div class="seg" id="rebSeg">
+<button data-reb="0">없음</button><button data-reb="12">매년</button>
+<button data-reb="6" class="on">반기</button><button data-reb="3">분기</button><button data-reb="1">매월</button>
+</div></div>
+</div>
+<div class="ctl"><label>초기 투자금 <output id="initVal">1,000만원</output></label><input id="init" type="range" min="100" max="10000" step="100" value="1000"></div>
+<div class="ctl" id="monCtl"><label>월 적립액 <output id="monVal">50만원</output></label><input id="mon" type="range" min="0" max="300" step="10" value="50"></div>
+<div class="ctl"><label>투자 기간 <output id="yrVal">20년</output></label><input id="yr" type="range" min="5" max="30" value="20"></div>
+<div class="ctl"><label>연 비용(수수료 등) <output id="feeVal">0.10%</output></label><input id="fee" type="range" min="0" max="100" step="5" value="10"></div>
+<p class="hint" style="margin-top:16px">샘플 연수익률 기반 시뮬레이션입니다. 실제 시장 데이터·세금·환율이 반영되지 않았으며 수익을 보장하지 않습니다. 계산 방식은 아래 방법론을 확인하세요.</p>
+</aside>
+<div class="bt-main">
+<div class="kpis">
+<div class="kpi"><span>최종 자산가치</span><b id="kFinal">-</b><small id="kInvested">-</small></div>
+<div class="kpi"><span>연복리 수익률 CAGR</span><b id="kCagr">-</b><small>적립 시점 반영 내부수익률</small></div>
+<div class="kpi"><span>최대 낙폭 MDD</span><b id="kMdd">-</b><small id="kMddWhen">-</small></div>
+<div class="kpi"><span>연환산 변동성</span><b id="kVol">-</b><small>연수익률 표준편차</small></div>
+<div class="kpi"><span>샤프 비율</span><b id="kSharpe">-</b><small>무위험수익률 연 2% 가정</small></div>
+<div class="kpi"><span>최고 / 최악의 해</span><b id="kBestWorst" style="font-size:18px">-</b><small id="kWinRate">-</small></div>
+</div>
+<div class="chart-block"><h4>자산가치 추이</h4><p>연도별 평가액 (만원) · 차트에 마우스를 올리면 값이 표시됩니다</p>
+<div class="chart-wrap"><canvas class="chart" id="cv" width="980" height="330"></canvas><div class="tooltip" id="tipCv"></div></div></div>
+<div class="chart-block"><h4>낙폭 추이</h4><p>직전 최고 자산가치 대비 하락률</p>
+<div class="chart-wrap"><canvas class="chart" id="dd" width="980" height="180"></canvas><div class="tooltip" id="tipDd"></div></div></div>
+<div class="chart-block"><h4>연도별 수익률</h4><p>최근 15년 구간</p><div class="years" id="years"></div></div>
+</div></div></div>
 
-  /* 핫이슈 아카이브 */
-  .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .post{padding:22px;display:flex;flex-direction:column;gap:8px}
-  .tag{align-self:flex-start;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--green-soft);color:var(--green-deep)}
-  .tag.hot{background:#fde8e7;color:#a93226}
-  .post h3{margin:0;font-size:1.12rem;line-height:1.4;letter-spacing:-.01em}
-  .post p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
-  .post .go{font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:36px}
-  .post .go:hover{text-decoration:underline}
+<h3 style="margin:30px 0 4px;font-size:20px;letter-spacing:-.5px" id="compareTitle">포트폴리오 비교</h3>
+<p style="color:var(--mut);margin:0;font-size:13.5px" id="compareSub">같은 기간·적립 조건에서 대표 자산배분과 내 조합을 나란히 비교합니다.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>포트폴리오</th><th>구성</th><th>최종 자산</th><th>CAGR</th><th>MDD</th><th>변동성</th><th>샤프</th></tr></thead>
+<tbody id="compare"></tbody></table></div>
+<details class="method"><summary>계산 방법론과 한계 — 꼭 읽어보세요</summary>
+<ul>
+<li>백테스트는 전략별로 설계합니다. 자산배분형은 비중·리밸런싱·선택 ETF가, 분할매수형은 분할 수·종목·매수 방식·매도 목표가 핵심 팩터입니다.</li>
+<li>현재 화면은 샘플 연수익률 시계열 기반 프로토타입입니다. 전략 공개 시에는 선택한 실제 ETF·종목의 가격 데이터로 교체해야 결과를 신뢰할 수 있습니다.</li>
+<li>리밸런싱은 선택한 주기마다 목표 비중으로 되돌리는 것으로 근사하며, 월 적립액은 연말에 한 번에 더해지는 것으로 단순화했습니다.</li>
+<li>연 비용은 매년 자산에서 차감합니다. 세금·환율 변동·슬리피지는 반영되지 않았습니다.</li>
+<li>CAGR은 초기금과 월 적립 시점을 반영한 내부수익률(IRR)로 계산합니다.</li>
+<li>과거·샘플 성과는 미래 수익을 보장하지 않습니다. 투자 판단과 책임은 본인에게 있습니다.</li>
+</ul></details>
+</section>
 
-  /* 도구 공통 (백테스트·계산기) */
-  .tool{padding:24px}
-  .tool h3{margin:0 0 4px;font-size:1.25rem;letter-spacing:-.015em}
-  .tool .desc{margin:0 0 18px;color:var(--muted)}
-  .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
-  label.field{display:flex;flex-direction:column;gap:5px;font-size:.88rem;font-weight:700;color:var(--muted)}
-  .input-row{display:flex;align-items:center;gap:6px}
-  input[type="number"],input[type="text"]{
-    width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;
-    background:#fbfefb;color:var(--ink);font-weight:700;font-size:1rem;
-  }
-  input:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
-  .unit{color:var(--muted);font-weight:700;flex:none}
-  .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
-  .result{background:var(--green-soft);border-radius:14px;padding:14px 16px}
-  .result span{display:block;font-size:.84rem;font-weight:700;color:var(--green-deep)}
-  .result b{font-size:1.3rem;letter-spacing:-.02em}
-  .result.yellow{background:var(--yellow-soft)}
-  .result.yellow span{color:#8a6400}
-  .note{font-size:.86rem;color:var(--muted);margin:10px 0 0}
-  .calc-grid{display:grid;grid-template-columns:1fr;gap:14px}
-  .chart-box{margin:6px 0 2px}
-  .chart-box svg{width:100%;height:auto;display:block}
-  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.86rem;color:var(--muted);font-weight:700;margin-top:6px}
-  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-
-  /* 표 */
-  .table-wrap{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:520px}
-  th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-  th:first-child,td:first-child{text-align:left}
-  th{color:var(--muted);font-size:.84rem}
-  td.pos{color:var(--green-deep);font-weight:800}
-  td.neg{color:var(--red);font-weight:800}
-
-  /* 리밸런싱 행 */
-  .rebal-head,.rebal-row{
-    display:grid;grid-template-columns:1.3fr 1fr .8fr 1.1fr 40px;gap:8px;align-items:center;
-  }
-  .rebal-head{font-size:.82rem;font-weight:800;color:var(--muted);padding:0 2px 6px}
-  .rebal-row{margin-bottom:8px}
-  .rebal-row .diff{font-weight:800;text-align:right;padding-right:4px}
-  .diff.buy{color:var(--green-deep)} .diff.sell{color:var(--red)} .diff.flat{color:var(--muted)}
-  .icon-btn{
-    width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);
-    background:#fff;color:var(--muted);font-size:1.05rem;cursor:pointer;
-  }
-  .icon-btn:hover{border-color:var(--red);color:var(--red)}
-  .add-btn{
-    border:1.5px dashed #b9d8c2;background:#fbfefb;color:var(--green-deep);
-    font-weight:800;border-radius:12px;padding:10px 16px;cursor:pointer;min-height:44px;
-  }
-  .add-btn:hover{border-color:var(--green)}
-  .warn{display:none;background:#fde8e7;color:#a93226;font-weight:700;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:.92rem}
-  .warn.show{display:block}
-
-  /* 소개·고지 */
-  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .about{padding:24px}
-  .about h3{margin:0 0 10px;font-size:1.15rem}
-  .about p,.about li{color:var(--muted)}
-  .about p{margin:0 0 10px}
-  .about ul{margin:0;padding-left:18px}
-  .about li{margin-bottom:6px}
-  .channels{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .channels a{
-    text-decoration:none;font-weight:800;font-size:.92rem;padding:9px 14px;border-radius:999px;
-    background:var(--green-soft);color:var(--green-deep);min-height:40px;display:inline-flex;align-items:center;
-  }
-  .channels a:hover{background:#cdeeda}
-
-  footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.9rem}
-  footer .foot-brand{font-weight:900;color:var(--ink);font-size:1.05rem}
-  footer p{margin:6px 0}
-
-  @media (max-width:820px){
-    .hero{grid-template-columns:1fr;padding-top:30px}
-    .posts{grid-template-columns:1fr}
-    .principles{grid-template-columns:1fr}
-    .about-grid{grid-template-columns:1fr}
-    .hero-stats{grid-template-columns:repeat(3,1fr);gap:8px}
-    .stat{padding:11px 12px}.stat b{font-size:1.1rem}
-    nav.menu{margin-left:0}
-    .tool{padding:18px}
-    .rebal-head{display:none}
-    .rebal-row{grid-template-columns:1fr 1fr;grid-template-areas:"name del" "cur tgt" "diff diff";background:#fbfefb;border:1px solid var(--line);border-radius:14px;padding:12px}
-    .rebal-row .r-name{grid-area:name}.rebal-row .r-cur{grid-area:cur}
-    .rebal-row .r-tgt{grid-area:tgt}.rebal-row .diff{grid-area:diff;text-align:left}
-    .rebal-row .icon-btn{grid-area:del;justify-self:end}
-    table{min-width:0;font-size:.82rem}
-    th,td{padding:8px 4px}
-  }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="#home" aria-label="GAEkoCASH 홈">
-      <!-- 게코 발자국 아이콘 -->
-      <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
-        <g fill="#1e9e57">
-          <circle cx="10" cy="14" r="4.4"/><circle cx="19" cy="8" r="4.8"/>
-          <circle cx="29" cy="8" r="4.8"/><circle cx="38" cy="14" r="4.4"/>
-          <ellipse cx="24" cy="30" rx="13" ry="12"/>
-        </g>
-        <text x="24" y="37" text-anchor="middle" font-size="17" font-weight="900" fill="#ffc61a">$</text>
-      </svg>
-      <span>GAEko<span class="cash">CASH</span></span>
-    </a>
-    <nav class="menu" aria-label="주요 메뉴">
-      <a href="#principles">투자원칙</a>
-      <a href="#archive">핫이슈</a>
-      <a href="#backtest">백테스트</a>
-      <a href="#calculators">계산기</a>
-      <a href="#about">소개·고지</a>
-      <a class="blog-link" href="https://blog.naver.com/gaekocathy" target="_blank" rel="noopener">블로그 메인 ↗</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap" id="home">
-
-  <!-- ===== 홈 / 히어로 ===== -->
-  <div class="hero">
-    <div>
-      <h1>돈 냄새를 잘 맡는<br /><span class="hl">도마뱀 게코</span>의<br />투자 도구 상자</h1>
-      <p class="lead">
-        글의 메인은 네이버 블로그입니다. 이 웹은 블로그 글을 뒷받침하는
-        <strong>도구·아카이브 허브</strong>예요. 투자 원칙과 핫이슈 기록을 모아두고,
-        복리·적립식·리밸런싱 계산기와 백테스트를 직접 돌려볼 수 있습니다.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://blog.naver.com/gaekocathy" target="_blank" rel="noopener">블로그에서 글 읽기 ↗</a>
-        <a class="btn btn-ghost" href="#calculators">계산기 돌려보기</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat"><b>분산</b><span>제1원칙, 모든 전략의 출발점</span></div>
-        <div class="stat"><b>기록</b><span>핫이슈마다 시나리오와 대응</span></div>
-        <div class="stat"><b>검증</b><span>백테스트로 숫자를 확인</span></div>
-      </div>
-    </div>
-    <div class="hero-art">
-      <svg width="150" height="150" viewBox="0 0 48 48" role="img" aria-label="발바닥에 달러 표시가 있는 게코 발자국">
-        <g fill="#1e9e57">
-          <circle cx="10" cy="14" r="4.4"/><circle cx="19" cy="8" r="4.8"/>
-          <circle cx="29" cy="8" r="4.8"/><circle cx="38" cy="14" r="4.4"/>
-          <ellipse cx="24" cy="30" rx="13" ry="12"/>
-        </g>
-        <text x="24" y="37" text-anchor="middle" font-size="17" font-weight="900" fill="#ffc61a">$</text>
-      </svg>
-      <div class="catch">GAEkoCASH</div>
-      <div class="sub">개코(gaeko) + 캐시(cash).<br />시장에서 오래 살아남는 게 목표입니다.</div>
-    </div>
-  </div>
-
-  <!-- ===== 투자원칙 ===== -->
-  <section id="principles">
-    <div class="sec-head">
-      <h2>투자원칙</h2>
-      <p>GAEkoCASH의 모든 글과 전략은 아래 원칙 위에서 움직입니다. 자세한 이야기는 블로그 원글에서 이어집니다.</p>
-    </div>
-    <div class="principles">
-      <article class="card principle main-principle">
-        <span class="no">1</span>
-        <h3>분산에 의한, 분산을 위한, 분산의</h3>
-        <p>
-          제1원칙은 극단적인 분산입니다. 시간도, 종목도, 전략도, 리스크도 나눕니다.
-          1억을 한 번에 넣지 않고 1천만원 단위로, 삼성전자 100만원도 10만원씩 열 번으로 쪼개 삽니다.
-          한 번의 판단이 틀려도 계좌가 끝나지 않게 만드는 것, 그게 분산의 목적입니다.
-          <a href="https://blog.naver.com/gaekocathy/224534433816" target="_blank" rel="noopener">블로그 원글 읽기 ↗</a>
-        </p>
-      </article>
-      <article class="card principle">
-        <span class="no">2</span>
-        <h3>시나리오로 대응한다</h3>
-        <p>핫이슈가 터지면 방향을 맞히려 들지 않습니다. 가능한 시나리오를 A·B·C로 나누고, 각 경우에 무엇을 할지 미리 정해 둡니다. 예측이 아니라 대응의 문제입니다.</p>
-      </article>
-      <article class="card principle">
-        <span class="no">3</span>
-        <h3>숫자로 검증한다</h3>
-        <p>좋아 보이는 전략도 백테스트를 통과해야 합니다. 과거 구간에서 어떻게 움직였는지, 최악의 해에는 얼마나 빠졌는지 확인한 뒤에야 내 돈이 들어갑니다.</p>
-      </article>
-      <article class="card principle">
-        <span class="no">4</span>
-        <h3>시간을 내 편으로</h3>
-        <p>복리는 기다리는 사람의 편입니다. 적립식으로 꾸준히 넣고, 리밸런싱으로 비중을 되돌리며, 시장의 소음보다 내 규칙을 오래 지키는 쪽을 택합니다.</p>
-      </article>
-      <article class="card principle">
-        <span class="no">5</span>
-        <h3>살아남는 게 먼저</h3>
-        <p>수익률 경쟁보다 생존이 먼저입니다. 시장에서 오래 버틴 게코만이 다음 기회를 맡을 수 있습니다. 무리한 레버리지와 몰빵은 원칙에서 제외합니다.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ===== 핫이슈 아카이브 ===== -->
-  <section id="archive">
-    <div class="sec-head">
-      <h2>핫이슈 아카이브</h2>
-      <p>블로그에 기록한 투자 원칙과 경제 핫이슈 글 모음입니다. 요약만 여기 두고, 전문은 블로그 원글에서 읽을 수 있습니다.</p>
-    </div>
-    <div class="posts">
-      <article class="card post">
-        <span class="tag">Cathy의 투자가이드</span>
-        <h3>[투자원칙 #2] 투기하지 말고, 당신의 자산을 경영하라</h3>
-        <p>텐베거를 노리는 투기가 아니라 저위험·중수익으로 자산을 경영하는 길. 지수투자 데이터로 얕은 골짜기가 높은 봉우리보다 오래 간다는 것을 확인합니다.</p>
-        <a class="go" href="https://blog.naver.com/gaekocathy/224535884690" target="_blank" rel="noopener">블로그 원글 읽기 →</a>
-      </article>
-      <article class="card post">
-        <span class="tag">Cathy의 투자가이드</span>
-        <h3>[투자원칙 #1] 살아남기 위한 제1의 원칙, 분산의 기술</h3>
-        <p>GAEkoCASH의 출발점. 시간·종목·전략·리스크를 극단적으로 나누는 분산 원칙을 매수·매도·선별의 실전 단위까지 풀어 쓴 첫 글입니다.</p>
-        <a class="go" href="https://blog.naver.com/gaekocathy/224534433816" target="_blank" rel="noopener">블로그 원글 읽기 →</a>
-      </article>
-      <article class="card post">
-        <span class="tag hot">Kitty의 투자핫이슈</span>
-        <h3>쿠바공습! 시장의 반응과 핵심대응시나리오 공개!</h3>
-        <p>미국의 쿠바 공습 발표에 시장은 달러부터 샀습니다. 유가는 조용한데 비트코인은 빠진 이유, 그리고 A 종료·B 확전·C 협상 시나리오별 대응을 정리했습니다.</p>
-        <a class="go" href="https://blog.naver.com/gaekocathy/224534624404" target="_blank" rel="noopener">블로그 원글 읽기 →</a>
-      </article>
-      <article class="card post">
-        <span class="tag hot">Kitty의 투자핫이슈</span>
-        <h3>코스피 5200 돌파, 악재에도 왜 올랐나</h3>
-        <p>악재가 겹친 날에도 코스피는 5200을 넘었습니다. 장 마감 수급 데이터로 그날의 상승을 뜯어보고, 다음에 확인할 지표를 짚은 브리핑입니다.</p>
-        <a class="go" href="https://blog.naver.com/gaekocathy/224535474801" target="_blank" rel="noopener">블로그 원글 읽기 →</a>
-      </article>
-    </div>
-    <p class="note">새 글은 블로그에 먼저 올라갑니다. <a href="https://blog.naver.com/gaekocathy" target="_blank" rel="noopener">블로그 홈에서 최신 글 보기 ↗</a></p>
-  </section>
-
-  <!-- ===== AdSense 중간 슬롯 (수익화 전까지 숨김): 승인 후 hidden 제거하고 아래 div를 광고 단위 코드로 교체 ===== -->
-  <div class="ad-slot ad-mid" id="ad-mid" aria-hidden="true" hidden>
-    광고 슬롯 · 중간
-    <small>Google AdSense 승인 후 이 자리에 광고 코드가 들어갑니다</small>
-  </div>
-
-  <!-- ===== 백테스트 뷰어 ===== -->
-  <section id="backtest">
-    <div class="sec-head">
-      <h2>백테스트 뷰어</h2>
-      <p>S&amp;P 500에 2020년부터 2025년까지 넣어 두었다면 어땠을까요. 연도별 총수익률(배당 재투자 기준)로 거치식과 매년 적립식을 비교합니다.</p>
-    </div>
-    <div class="card tool">
-      <h3>S&amp;P 500 · 2020–2025</h3>
-      <p class="desc">초기 금액과 매년 추가 적립액을 바꿔 보세요. 환율·세금·수수료는 반영하지 않은 단순 계산입니다.</p>
-      <div class="fields">
-        <label class="field">초기 투자금
-          <span class="input-row"><input type="number" id="bt-initial" value="1000" min="0" step="100" /><span class="unit">만원</span></span>
-        </label>
-        <label class="field">매년 추가 적립 (연초)
-          <span class="input-row"><input type="number" id="bt-yearly" value="600" min="0" step="50" /><span class="unit">만원</span></span>
-        </label>
-      </div>
-      <div class="chart-box" id="bt-chart" role="img" aria-label="연도별 자산 추이 그래프"></div>
-      <div class="legend">
-        <span><i style="background:#1e9e57"></i>거치식 (초기금만)</span>
-        <span><i style="background:#ffc61a"></i>적립식 (매년 추가)</span>
-        <span><i style="background:#c9d8cd"></i>적립식 원금 누적</span>
-      </div>
-      <div class="results">
-        <div class="result"><span>거치식 최종 자산</span><b id="bt-lump-final">–</b></div>
-        <div class="result yellow"><span>적립식 최종 자산</span><b id="bt-dca-final">–</b></div>
-        <div class="result"><span>누적 수익률 (거치식)</span><b id="bt-cum">–</b></div>
-        <div class="result"><span>연평균 수익률 CAGR</span><b id="bt-cagr">–</b></div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>연도</th><th>연수익률</th><th>거치식</th><th>적립식</th><th>원금</th></tr>
-          </thead>
-          <tbody id="bt-table"></tbody>
-        </table>
-      </div>
-      <p class="note">
-        연수익률은 S&amp;P 500 총수익률(배당 재투자) 기준:
-        2020 +18.40% · 2021 +28.71% · 2022 −18.11% · 2023 +26.29% · 2024 +25.02% · 2025 +17.88%.
-        출처: <a href="https://www.slickcharts.com/sp500/returns" target="_blank" rel="noopener">Slickcharts S&amp;P 500 Total Returns</a> (S&amp;P Dow Jones Indices 연간 총수익률).
-        과거 수익률은 미래 수익을 보장하지 않습니다.
-      </p>
-    </div>
-  </section>
-
-  <!-- ===== 계산기 ===== -->
-  <section id="calculators">
-    <div class="sec-head">
-      <h2>계산기</h2>
-      <p>블로그에서 말한 원칙을 내 숫자로 확인하는 도구들입니다. 입력하면 바로 계산됩니다.</p>
-    </div>
-    <div class="calc-grid">
-
-      <!-- 복리 -->
-      <div class="card tool">
-        <h3>복리 계산기</h3>
-        <p class="desc">목돈을 넣어 두고 시간이 일하게 하면 얼마가 될까요.</p>
-        <div class="fields">
-          <label class="field">초기 금액
-            <span class="input-row"><input type="number" id="cp-principal" value="1000" min="0" step="100" /><span class="unit">만원</span></span>
-          </label>
-          <label class="field">연 수익률
-            <span class="input-row"><input type="number" id="cp-rate" value="7" step="0.5" /><span class="unit">%</span></span>
-          </label>
-          <label class="field">기간
-            <span class="input-row"><input type="number" id="cp-years" value="20" min="1" max="60" step="1" /><span class="unit">년</span></span>
-          </label>
-        </div>
-        <div class="results">
-          <div class="result"><span>최종 금액</span><b id="cp-final">–</b></div>
-          <div class="result yellow"><span>이자·수익</span><b id="cp-gain">–</b></div>
-          <div class="result"><span>원금 대비 배수</span><b id="cp-mult">–</b></div>
-        </div>
-        <div class="chart-box" id="cp-chart" role="img" aria-label="연도별 복리 성장 그래프"></div>
-        <p class="note">매년 같은 수익률이 반복된다는 가정입니다. 실제 시장은 오르내리며, 세금·수수료·물가는 반영하지 않았습니다.</p>
-      </div>
-
-      <!-- 적립식 -->
-      <div class="card tool">
-        <h3>적립식 계산기</h3>
-        <p class="desc">매달 꾸준히 넣으면 목표까지 얼마나 걸릴까요. 목표 금액을 정하면 필요한 월 적립액도 계산합니다.</p>
-        <div class="fields">
-          <label class="field">월 적립액
-            <span class="input-row"><input type="number" id="dc-monthly" value="50" min="0" step="5" /><span class="unit">만원</span></span>
-          </label>
-          <label class="field">연 수익률
-            <span class="input-row"><input type="number" id="dc-rate" value="7" step="0.5" /><span class="unit">%</span></span>
-          </label>
-          <label class="field">기간
-            <span class="input-row"><input type="number" id="dc-years" value="20" min="1" max="60" step="1" /><span class="unit">년</span></span>
-          </label>
-          <label class="field">목표 금액
-            <span class="input-row"><input type="number" id="dc-goal" value="30000" min="0" step="1000" /><span class="unit">만원</span></span>
-          </label>
-        </div>
-        <div class="results">
-          <div class="result"><span>최종 금액</span><b id="dc-final">–</b></div>
-          <div class="result"><span>납입 원금</span><b id="dc-paid">–</b></div>
-          <div class="result yellow"><span>수익</span><b id="dc-gain">–</b></div>
-          <div class="result yellow"><span>목표 달성에 필요한 월 적립액</span><b id="dc-needed">–</b></div>
-        </div>
-        <div class="chart-box" id="dc-chart" role="img" aria-label="연도별 적립식 자산 그래프"></div>
-        <div class="legend">
-          <span><i style="background:#1e9e57"></i>자산 총액</span>
-          <span><i style="background:#c9d8cd"></i>납입 원금</span>
-        </div>
-        <p class="note">월초 납입, 월 복리 환산 기준입니다. 수익률은 가정일 뿐 보장되지 않습니다.</p>
-      </div>
-
-      <!-- 리밸런싱 -->
-      <div class="card tool">
-        <h3>리밸런싱 계산기</h3>
-        <p class="desc">현재 보유 금액과 목표 비중을 넣으면, 비중을 되돌리기 위해 얼마를 사고팔아야 하는지 계산합니다.</p>
-        <div class="rebal-head" aria-hidden="true">
-          <span>자산 이름</span><span>현재 금액 (만원)</span><span>목표 비중 (%)</span><span style="text-align:right">조정 금액</span><span></span>
-        </div>
-        <div id="rebal-rows"></div>
-        <button type="button" class="add-btn" id="rebal-add">+ 자산 추가</button>
-        <div class="warn" id="rebal-warn" role="alert"></div>
-        <div class="results">
-          <div class="result"><span>총 자산</span><b id="rebal-total">–</b></div>
-          <div class="result"><span>목표 비중 합계</span><b id="rebal-sum">–</b></div>
-        </div>
-        <p class="note">새 돈을 넣지 않고 자산 사이에서 옮기는 기준입니다. 매매 수수료와 세금은 반영하지 않았습니다.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ===== 소개·고지 ===== -->
-  <section id="about">
-    <div class="sec-head">
-      <h2>소개 · 고지</h2>
-    </div>
-    <div class="about-grid">
-      <div class="card about">
-        <h3>GAEkoCASH 소개</h3>
-        <p>
-          GAEkoCASH는 “돈 냄새를 잘 맡는 도마뱀 게코”를 내세운 투자 콘텐츠 브랜드입니다.
-          투자 원칙과 경제 핫이슈를 글로 기록하는 <strong>네이버 블로그가 메인</strong>이고,
-          이 웹은 그 글을 뒷받침하는 계산기·백테스트·아카이브 허브입니다.
-        </p>
-        <p>블로그에서는 Cathy의 투자가이드, Kitty의 투자핫이슈, Gary의 투자성적표 카테고리로 글을 나눠 싣고 있습니다.</p>
-        <div class="channels">
-          <a href="https://blog.naver.com/gaekocathy" target="_blank" rel="noopener">네이버 블로그 (메인) ↗</a>
-          <a href="https://www.youtube.com/@gaekocash" target="_blank" rel="noopener">YouTube @gaekocash ↗</a>
-        </div>
-      </div>
-      <div class="card about">
-        <h3>투자 고지</h3>
-        <ul>
-          <li>이 페이지와 블로그의 모든 내용은 개인의 투자 기록과 정보 공유이며, <strong>특정 종목·상품의 매수·매도를 권유하지 않습니다.</strong></li>
-          <li>어떤 수익도 보장하지 않습니다. 과거 수익률과 백테스트 결과는 미래 성과를 보장하지 않습니다.</li>
-          <li>계산기 결과는 입력한 가정에 따른 단순 계산으로, 실제 결과와 다를 수 있습니다.</li>
-          <li>투자 판단과 그 결과에 대한 책임은 투자자 본인에게 있습니다. 중요한 결정 전에는 자격을 갖춘 전문가와 상담하세요.</li>
-          <li>일부 콘텐츠 제작에는 AI가 활용됩니다.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== AdSense 하단 슬롯 (수익화 전까지 숨김): 승인 후 hidden 제거하고 아래 div를 광고 단위 코드로 교체 ===== -->
-  <div class="ad-slot ad-bottom" id="ad-bottom" aria-hidden="true" hidden>
-    광고 슬롯 · 하단
-    <small>Google AdSense 승인 후 이 자리에 광고 코드가 들어갑니다</small>
-  </div>
-
+<section id="archive">
+<div class="sec-head"><div><div class="kicker">ARTICLES</div><h2>아티클</h2>
+<p class="sub">블로그 글을 날짜 역순으로 모았습니다. 핫이슈는 시점이 지나면 아카이브로 남습니다.</p></div></div>
+<div class="article-list">
+<a class="article-row" href="https://blog.naver.com/gaekocathy/224536700866" target="_blank" rel="noopener"><time>2026-12-30</time><b>국장은 오늘 폐장, 미장은 내일까지 — 산타랠리는 아직 끝나지 않았다</b><span>Kitty의 투자핫이슈</span></a>
+<a class="article-row" href="https://blog.naver.com/gaekocathy/224535884690" target="_blank" rel="noopener"><time>2026-12-29</time><b>[투자원칙 #2] 투기하지 말고, 당신의 자산을 경영하라 — 저위험·중수익의 길</b><span>Cathy의 투자가이드</span></a>
+<a class="article-row" href="https://blog.naver.com/gaekocathy/224535474801" target="_blank" rel="noopener"><time>2026-12-29</time><b>코스피 5,238 마감, 쿠바 공습·반도체 규제·배당락 겹악재에도 왜 올랐나</b><span>Kitty의 투자핫이슈</span></a>
+<a class="article-row" href="https://blog.naver.com/gaekocathy/224534624404" target="_blank" rel="noopener"><time>2026-12-28</time><b>쿠바공습! 시장의 반응과 핵심대응시나리오 공개!</b><span>Kitty의 투자핫이슈</span></a>
+<a class="article-row" href="https://blog.naver.com/gaekocathy/224534433816" target="_blank" rel="noopener"><time>2026-12-28</time><b>[투자원칙 #1] 살아남기 위한 제1의 원칙, 분산의 기술</b><span>Cathy의 투자가이드</span></a>
+</div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p class="foot-brand">GAEkoCASH</p>
-    <p>돈 냄새를 잘 맡는 도마뱀 게코 · 글의 메인은 <a href="https://blog.naver.com/gaekocathy" target="_blank" rel="noopener">네이버 블로그</a>입니다.</p>
-    <p>본 사이트의 내용은 투자 권유가 아니며 수익을 보장하지 않습니다.</p>
-  </div>
-</footer>
+<footer><div class="wrap">
+<b>GAEkoCASH</b> · 돈 냄새를 잘 맡는 도마뱀 게코<br>
+투자 권유·수익 보장이 아닙니다. 이 페이지의 모든 수치는 샘플 기반 시뮬레이션 예시이며, 실제 성과와 다를 수 있습니다. 모든 투자 판단과 책임은 본인에게 있습니다.<br>
+<a href="https://blog.naver.com/gaekocathy" target="_blank" rel="noopener" style="color:#7ee2a8;font-weight:700">블로그 연재</a> · 투자원칙 · 실전투자전략 · 전략별 백테스트
+</div></footer>
 
+<nav class="mobile-nav">
+<a href="#/home" data-nav="home"><i>🏠</i>홈</a>
+<a href="#/principles" data-nav="principles"><i>🧭</i>투자원칙</a>
+<a href="#/strategies" data-nav="strategies"><i>🃏</i>실전투자전략</a>
+<a href="#/articles" data-nav="articles"><i>📰</i>아티클</a>
+</nav>
+
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true">
+<div class="modal" id="modalBody"></div>
+</div>
 <script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const pct=(n,d=1)=>(n*100).toFixed(d)+'%';
+const ASSETS=[
+ {key:'stock',name:'주식',color:'#00a651'},
+ {key:'bond',name:'채권',color:'#2563eb'},
+ {key:'gold',name:'금',color:'#f5a623'},
+ {key:'cash',name:'현금',color:'#94a3b8'}];
+/* 샘플 연수익률 시계열 (실제 시장 데이터 아님, 시뮬레이션 예시) */
+const SERIES={
+ stock:[.18,.28,-.18,.26,.25,.12,-.08,.20,.15,.09,.31,-.22,.17,.11,.24,.06,-.12,.19,.14,.10,.27,-.16,.21,.13,.08,.16,-.05,.23,.12,.18],
+ bond:[.03,.02,.04,.01,.03,.05,.02,.03,-.02,.04,.03,.06,.02,.03,.01,.04,.05,.02,.03,.04,.01,.07,.03,.02,.04,.03,.02,.03,.04,.02],
+ gold:[.12,-.04,.18,.06,-.09,.22,.03,.14,-.06,.10,.16,-.12,.08,.05,.20,-.03,.11,.07,-.08,.15,.09,-.05,.13,.04,.17,.02,-.07,.12,.06,.10],
+ cash:[.02,.02,.015,.02,.025,.02,.015,.02,.02,.025,.02,.015,.02,.02,.025,.02,.015,.02,.02,.025,.02,.015,.02,.02,.025,.02,.015,.02,.02,.02]};
+const WIGGLE={stock:.034,bond:.008,gold:.026,cash:0};
+function monthlyReturn(key,year,month){
+ const annual=SERIES[key][year%30];
+ const base=Math.pow(1+annual,1/12)-1;
+ const seed=(year*12+month+1)*(key.length+2);
+ return base+Math.sin(seed*1.37)*WIGGLE[key];
+}
+function run(alloc,opt){
+ const {init=1000,mon=50,years=20,reb=6,fee=0.001}=opt||{};
+ let parts=alloc.map(a=>a*init),invested=init,pts=[init],months=[0];
+ let peak=init,mdd=0,mddAt=0,yearRets=[];
+ for(let y=0;y<years;y++){
+  const yearStart=parts.reduce((a,b)=>a+b,0);let contribYear=0;
+  for(let m=0;m<12;m++){
+   parts=parts.map((v,i)=>v*(1+monthlyReturn(ASSETS[i].key,y,m)));
+   let total=parts.reduce((a,b)=>a+b,0);
+   total*=1-fee/12;parts=parts.map(v=>v*(total/parts.reduce((a,b)=>a+b,0)));
+   if(mon>0){parts=parts.map((v,i)=>v+mon*alloc[i]);invested+=mon;contribYear+=mon;}
+   const t=parts.reduce((a,b)=>a+b,0);pts.push(t);months.push(y*12+m+1);
+   if(t>peak)peak=t;const dd=t/peak-1;if(dd<mdd){mdd=dd;mddAt=y*12+m+1;}
+   if(reb>0&&(y*12+m+1)%reb===0){const tt=parts.reduce((a,b)=>a+b,0);parts=alloc.map(a=>a*tt);}
+  }
+  const yearEnd=parts.reduce((a,b)=>a+b,0);
+  yearRets.push(yearStart>0?(yearEnd-contribYear)/yearStart-1:0);
+ }
+ const final=parts.reduce((a,b)=>a+b,0);
+ let pk=pts[0];const dds=pts.map(v=>{pk=Math.max(pk,v);return v/pk-1;});
+ const mean=yearRets.reduce((a,b)=>a+b,0)/yearRets.length;
+ const vol=Math.sqrt(yearRets.reduce((a,b)=>a+(b-mean)*(b-mean),0)/yearRets.length);
+ /* CAGR: 월 적립 시점을 반영한 내부수익률(IRR)로 계산 */
+ let lo=-0.05,hi=0.05;const N=years*12;
+ const fv=i=>init*Math.pow(1+i,N)+(Math.abs(i)<1e-9?mon*N:mon*((Math.pow(1+i,N)-1)/i));
+ for(let k=0;k<80;k++){const mid=(lo+hi)/2;if(fv(mid)<final)lo=mid;else hi=mid;}
+ const cagr=Math.pow(1+(lo+hi)/2,12)-1;
+ return{final,invested,pts,months,dds,yearRets,mdd,mddAt,vol,mean,cagr,
+  sharpe:vol>0?(mean-0.02)/vol:0,
+  best:Math.max(...yearRets),worst:Math.min(...yearRets),
+  winRate:yearRets.filter(r=>r>0).length/yearRets.length};
+}
+/* ---------- 차트 ---------- */
+const chartState={};
+function drawChart(id,data,opt){
+ const c=$(id),x=c.getContext('2d'),W=c.width,H=c.height;
+ const {color='#00a651',fill='rgba(0,166,81,.13)',dark=false,fmtY=v=>fmt(v),label}=opt||{};
+ x.clearRect(0,0,W,H);
+ const L=64,R=14,T=14,B=30,iw=W-L-R,ih=H-T-B;
+ let min=Math.min(...data),max=Math.max(...data);
+ if(min>0)min=Math.min(0,min*0.92);
+ const pad=(max-min)*0.08||1;max+=pad;if(min<0)min-=pad;
+ const px=i=>L+i/(data.length-1)*iw, py=v=>T+ih-(v-min)/(max-min)*ih;
+ x.font='12px system-ui';x.textAlign='right';
+ for(let g=0;g<=4;g++){const v=min+(max-min)*g/4,y=py(v);
+  x.strokeStyle=dark?'rgba(255,255,255,.13)':'#e8edf3';x.beginPath();x.moveTo(L,y);x.lineTo(W-R,y);x.stroke();
+  x.fillStyle=dark?'#8fa3bd':'#94a3b8';x.fillText(fmtY(v),L-8,y+4);}
+ x.textAlign='center';
+ const yearsTotal=Math.round((data.length-1)/12)||data.length-1;
+ for(let g=0;g<=4;g++){const i=Math.round((data.length-1)*g/4);
+  x.fillStyle=dark?'#8fa3bd':'#94a3b8';
+  x.fillText(Math.round(yearsTotal*g/4)+'년',px(i),H-8);}
+ x.beginPath();data.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));
+ x.strokeStyle=color;x.lineWidth=2.6;x.lineJoin='round';x.stroke();
+ x.lineTo(px(data.length-1),py(Math.max(min,0)));x.lineTo(px(0),py(Math.max(min,0)));x.closePath();
+ x.fillStyle=fill;x.fill();
+ chartState[id]={data,px,py,L,R,W,fmtY,label};
+}
+function bindHover(id,tipId){
+ const c=$(id),tip=$(tipId);
+ c.addEventListener('mousemove',e=>{
+  const st=chartState[id];if(!st)return;
+  const rect=c.getBoundingClientRect(),sx=c.width/rect.width;
+  const mx=(e.clientX-rect.left)*sx;
+  let i=Math.round((mx-st.L)/(st.W-st.L-st.R)*(st.data.length-1));
+  i=Math.max(0,Math.min(st.data.length-1,i));
+  const yr=(i/12).toFixed(1);
+  tip.textContent=yr+'년차 · '+st.fmtY(st.data[i]);
+  tip.style.opacity=1;
+  tip.style.left=Math.min(rect.width-130,Math.max(0,st.px(i)/sx-40))+'px';
+  tip.style.top='8px';
+ });
+ c.addEventListener('mouseleave',()=>tip.style.opacity=0);
+}
+bindHover('cv','tipCv');bindHover('dd','tipDd');
+/* ---------- 투자원칙 도구 ---------- */
+function principles(){
+ const n=+$('n').value,corr=+$('corr').value/100;
+ $('nVal').textContent=n+'개';$('corrVal').textContent=corr.toFixed(2);
+ const volAt=k=>100*Math.sqrt(corr+(1-corr)/k);
+ $('risk').textContent=volAt(n).toFixed(1)+' (1개 대비 '+(100-volAt(n)).toFixed(0)+'%↓)';
+ $('riskBars').innerHTML=Array.from({length:20},(_,i)=>{
+  const v=volAt(i+1);return `<i style="height:${v}%;opacity:${i+1===n?1:.35}" title="${i+1}개 ${v.toFixed(1)}"></i>`;}).join('');
+ const r=+$('r').value,y=+$('y').value,m=+$('m').value;
+ $('rVal').textContent=r.toFixed(1)+'%';$('yVal').textContent=y+'년';$('mVal').textContent=m+'만원';
+ let v=1000;const path=[];
+ for(let i=0;i<y;i++){v=v*(1+r/100)+m*12;path.push(v);}
+ $('comp').innerHTML='1,000만원 → <span>'+fmt(v)+'만원</span>';
+ const mx=Math.max(...path);
+ $('compBars').innerHTML=path.map((p,i)=>`<i style="height:${Math.max(3,p/mx*100)}%" title="${i+1}년차 ${fmt(p)}만원"></i>`).join('');
+ $('compNote').textContent='총 투입금 '+fmt(1000+m*12*y)+'만원 · 수익 '+fmt(v-1000-m*12*y)+'만원 (예시)';
+}
+['n','corr','r','y','m'].forEach(id=>$(id).addEventListener('input',principles));principles();
+/* ---------- 실전투자전략 ---------- */
+const CATS=['전체','자산배분','적립','배당','리밸런싱','방어'];
+const STRAT=[
+ ['지수 적립 투자','적립',[.9,.05,0,.05],'매달 같은 날 지수에 적립해 타이밍 고민을 없애는 기본기 전략'],
+ ['클래식 60/40','자산배분',[.6,.4,0,0],'주식 60·채권 40, 자산배분의 교과서이자 모든 비교의 기준점'],
+ ['올웨더 포트폴리오','자산배분',[.3,.55,.15,0],'성장·침체·인플레이션·디플레이션 네 계절을 모두 버티는 배분'],
+ ['영구 포트폴리오','자산배분',[.25,.25,.25,.25],'주식·채권·금·현금을 4등분해 어떤 국면에서도 한 축이 버틴다'],
+ ['배당 재투자','배당',[.8,.1,0,.1],'배당을 생활비가 아닌 재투자 연료로 써 복리를 가속한다'],
+ ['골든 버터플라이','자산배분',[.4,.4,.2,0],'주식·채권·금의 균형으로 낙폭을 줄이며 수익을 노린다'],
+ ['3펀드 포트폴리오','자산배분',[.8,.2,0,0],'국내외 주식과 채권, 단 세 개 펀드로 끝내는 단순함'],
+ ['버핏 90/10','자산배분',[.9,.1,0,0],'주식 90·단기채 10, 긴 호흡이 가능한 사람을 위한 공격형'],
+ ['현금 버퍼 전략','방어',[.6,.2,0,.2],'현금 쿠션을 따로 둬 하락장에서 팔지 않고 버티는 법'],
+ ['분기 리밸런싱','리밸런싱',[.6,.3,.1,0],'3개월마다 목표 비중으로 되돌리는 규칙의 힘'],
+ ['연 1회 리밸런싱','리밸런싱',[.6,.3,.1,0],'1년에 한 번, 최소한의 손길로 비중을 복원한다'],
+ ['밴드 리밸런싱','리밸런싱',[.6,.3,.1,0],'비중이 ±5%p 벗어날 때만 움직이는 조건부 규칙'],
+ ['채권 사다리','방어',[.3,.6,0,.1],'만기를 나눠 금리 변동 충격을 분산하는 채권 운용'],
+ ['금 10% 헤지','방어',[.6,.3,.1,0],'포트폴리오에 금 한 스푼, 위기 국면의 보험'],
+ ['달러 분산','자산배분',[.65,.25,0,.1],'원화 자산만으로 부족한 이유와 통화 분산의 역할'],
+ ['성장·가치 바벨','자산배분',[.85,.1,0,.05],'양극단을 함께 들고 중간을 비우는 바벨 구조'],
+ ['저변동성 지수','방어',[.7,.2,0,.1],'덜 흔들리는 주식들로 하락 구간의 고통을 줄인다'],
+ ['동일가중 지수','자산배분',[.9,.05,0,.05],'시가총액 쏠림을 피하는 동일가중의 장단점'],
+ ['배당성장 집중','배당',[.85,.05,0,.1],'배당을 늘려온 기업에 집중하는 현금흐름 전략'],
+ ['월배당 조합','배당',[.6,.25,0,.15],'매달 들어오는 현금흐름을 설계하는 조합법'],
+ ['인플레이션 방어','방어',[.45,.25,.2,.1],'물가가 오를 때 무너지지 않는 자산 조합'],
+ ['경기침체 방어','방어',[.35,.5,.1,.05],'침체 국면에서 낙폭을 줄이는 방어 배분'],
+ ['하락장 추가매수','적립',[.8,.1,0,.1],'미리 정한 규칙으로 하락을 기회로 바꾸는 법'],
+ ['목표비중 복원','리밸런싱',[.55,.35,.1,0],'오른 자산을 팔고 내린 자산을 사는 기계적 복원'],
+ ['은퇴 인출 전략','방어',[.45,.4,.05,.1],'모으는 단계에서 꺼내 쓰는 단계로 넘어가는 설계'],
+ ['교육자금 적립','적립',[.5,.35,0,.15],'목표 시점이 정해진 돈은 어떻게 굴려야 하나'],
+ ['주택자금 적립','적립',[.35,.45,0,.2],'짧은 기간·큰 목표 자금의 안전한 적립법'],
+ ['세금효율 배치','자산배분',[.6,.3,.05,.05],'같은 자산도 어느 계좌에 두느냐로 결과가 달라진다'],
+ ['리밸런싱+적립','리밸런싱',[.65,.25,.05,.05],'적립금으로 비중을 맞추면 매도 없이 복원된다'],
+ ['나만의 조합','자산배분',[.5,.3,.1,.1],'지금까지의 팩터를 조합해 내 전략을 완성하는 최종 카드']];
+const OPEN_COUNT=2;
+const stratData=STRAT.map((s,i)=>{
+ const sim=run(s[2],{init:1000,mon:0,years:20,reb:6,fee:0.001});
+ return{no:i+1,name:s[0],cat:s[1],alloc:s[2],desc:s[3],open:i<OPEN_COUNT,sim};
+});
+let filter='전체';
+function spark(pts){
+ const step=Math.max(1,Math.floor(pts.length/28));
+ const data=pts.filter((_,i)=>i%step===0);
+ const min=Math.min(...data),max=Math.max(...data);
+ const line=data.map((v,i)=>`${(i/(data.length-1)*200).toFixed(1)},${(36-(v-min)/(max-min||1)*32).toFixed(1)}`).join(' ');
+ return `<svg viewBox="0 0 200 40" width="100%" height="42" preserveAspectRatio="none" aria-hidden="true">
+ <polygon points="0,40 ${line} 200,40" fill="rgba(0,166,81,.13)"/>
+ <polyline points="${line}" fill="none" stroke="#00a651" stroke-width="2.4"/></svg>`;
+}
+function allocLine(alloc){
+ return '<div class="alloc-line">'+alloc.map((a,i)=>a>0?`<i style="width:${a*100}%;background:${ASSETS[i].color}" title="${ASSETS[i].name} ${a*100}%"></i>`:'').join('')+'</div>';
+}
+function renderCards(){
+ $('chips').innerHTML=CATS.map(c=>`<button class="chip ${c===filter?'on':''}" data-cat="${c}">${c}</button>`).join('');
+ document.querySelectorAll('#chips .chip').forEach(b=>b.onclick=()=>{filter=b.dataset.cat;renderCards();});
+ const q=$('search').value.trim(),sort=$('sort').value;
+ let list=stratData.filter(s=>(filter==='전체'||s.cat===filter)&&(!q||s.name.includes(q)||s.desc.includes(q)));
+ if(sort==='cagr')list.sort((a,b)=>b.sim.cagr-a.sim.cagr);
+ else if(sort==='mdd')list.sort((a,b)=>b.sim.mdd-a.sim.mdd);
+ else if(sort==='sharpe')list.sort((a,b)=>b.sim.sharpe-a.sim.sharpe);
+ else if(sort==='open')list.sort((a,b)=>b.open-a.open||a.no-b.no);
+ else list.sort((a,b)=>a.no-b.no);
+ $('marketMeta').textContent=`전략 ${list.length}개 표시 중 · 미리보기 오픈 ${OPEN_COUNT}개 · 잠김 ${30-OPEN_COUNT}개 (블로그 연재 시 순서대로 오픈)`;
+ $('cards').innerHTML=list.length?list.map(s=>`
+ <button class="scard ${s.open?'':'locked'}" data-no="${s.no}" aria-label="${s.name} 상세">
+ ${s.open?'':'<span class="lock-ico">🔒</span>'}
+ <div class="top"><span class="badge ${s.open?'prev':'lock'}">${s.open?'미리보기 오픈':'잠김'} · ${s.cat}</span></div>
+ <h3>#${s.no} ${s.open?s.name:'블로그 연재 시 오픈'}</h3>
+ <p class="desc">${s.open?s.desc:'아직 공개되지 않은 실전투자전략입니다. 블로그 글이 발행되면 이 카드가 열립니다.'}</p>
+ <div class="${s.open?'':'veil'}">${allocLine(s.alloc)}${spark(s.sim.pts)}
+ <div class="metrics">
+ <div><b class="pos">${pct(s.sim.cagr)}</b><span>CAGR</span></div>
+ <div><b class="neg">${pct(s.sim.mdd)}</b><span>MDD</span></div>
+ <div><b>${s.sim.sharpe.toFixed(2)}</b><span>샤프</span></div>
+ <div><b>${pct(s.sim.vol,0)}</b><span>변동성</span></div></div>
+ <div class="tags">${s.alloc.map((a,i)=>a>0?`<i>${ASSETS[i].name} ${Math.round(a*100)}%</i>`:'').join('')}</div></div>
+ <div class="open-hint">${s.open?'전략 페이지 열기 · 백테스트 포함 →':'🔒 연재 발행 시 오픈 예정'}</div>
+ </button>`).join(''):'<div class="empty">검색 결과가 없습니다. 다른 키워드나 카테고리를 선택해 보세요.</div>';
+ document.querySelectorAll('.scard').forEach(el=>el.onclick=()=>{const s=stratData[+el.dataset.no-1];if(s.open)location.hash='#/strategy/'+s.no;else openModal(s.no);});
+}
+$('search').addEventListener('input',renderCards);
+$('sort').addEventListener('change',renderCards);
+renderCards();
+$('statOpen').textContent=OPEN_COUNT+'개';
+$('openText').textContent=OPEN_COUNT+' / 30';
+$('openFill').style.width=(OPEN_COUNT/30*100)+'%';
+/* ---------- 전략 상세 모달 ---------- */
+function openModal(no){
+ const s=stratData[no-1];
+ if(!s.open){
+  $('modalBody').innerHTML=`<button class="modal-x" onclick="closeModal()">✕</button>
+  <span class="badge lock">잠김 · ${s.cat}</span>
+  <h3>#${s.no} 아직 열리지 않은 전략</h3>
+  <p class="desc">이 카드는 블로그 실전투자전략 연재가 발행될 때 열립니다. 열리면 상세 소개, 따라하는 방법, 성과 지표, 백테스트 연결이 이곳에 제공됩니다.</p>
+  <h4>오픈 순서</h4><ol class="steps"><li>블로그에 해당 전략 글이 발행됩니다.</li><li>이 카드가 열리고 상세 페이지가 공개됩니다.</li><li>전략별 백테스트에서 그 전략의 팩터를 바꿔가며 직접 검증할 수 있습니다.</li></ol>
+  <p style="margin-top:20px"><a class="btn g" href="https://blog.naver.com/gaekocathy" target="_blank" rel="noopener">연재 블로그 보기</a></p>`;
+ }else{
+  $('modalBody').innerHTML=`<button class="modal-x" onclick="closeModal()">✕</button>
+  <span class="badge prev">미리보기 오픈 · ${s.cat}</span>
+  <h3>#${s.no} ${s.name}</h3><p class="desc">${s.desc}</p>
+  <div class="metrics" style="margin-top:16px">
+  <div><b class="pos">${pct(s.sim.cagr)}</b><span>CAGR (20년 샘플)</span></div>
+  <div><b class="neg">${pct(s.sim.mdd)}</b><span>최대 낙폭 MDD</span></div>
+  <div><b>${s.sim.sharpe.toFixed(2)}</b><span>샤프 비율</span></div>
+  <div><b>${pct(s.sim.winRate,0)}</b><span>상승한 해 비율</span></div></div>
+  <h4>자산 구성</h4><div class="alloc-rows">
+  ${s.alloc.map((a,i)=>`<div class="alloc-row"><span>${ASSETS[i].name}</span><div class="track"><i style="width:${a*100}%;background:${ASSETS[i].color}"></i></div><span>${Math.round(a*100)}%</span></div>`).join('')}
+  </div>
+  <h4>이 전략의 백테스트 팩터</h4><p class="desc">${factorSummary(s)}</p><div class="factor-tags">${factorTags(s).map(t=>`<i>${t}</i>`).join('')}</div>
+  <h4>따라하는 방법</h4><ol class="steps">
+  <li>위 비중대로 자산을 나눠 담습니다. 처음부터 완벽한 비중보다 시작이 먼저입니다.</li>
+  <li>월 적립일을 정해 같은 날 꾸준히 넣습니다. 시장 뉴스로 적립을 건너뛰지 않습니다.</li>
+  <li>반기마다 목표 비중에서 벗어난 만큼만 되돌립니다(리밸런싱).</li>
+  <li>하락 구간에서는 비중 복원이 곧 저가 매수가 됩니다. 규칙을 바꾸고 싶으면 이 전략 전용 백테스트에서 먼저 검증하세요.</li></ol>
+  <h4>직접 검증하기</h4>
+  <p class="desc">이 전략 전용 백테스트로 이동해 비중·리밸런싱 조건·주식/채권 ETF 선택을 바꿔가며 결과를 비교할 수 있습니다.</p>
+  <p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+  <button class="btn g" onclick="loadToLab(${s.no})">이 조합으로 백테스트 →</button>
+  <a class="btn" style="background:#f1f5f9" href="https://blog.naver.com/gaekocathy" target="_blank" rel="noopener">블로그 연재</a></p>
+  <p style="color:var(--mut);font-size:12px;margin-top:14px">지표는 샘플 수익률 기반 시뮬레이션 예시이며 실제 성과·수익 보장이 아닙니다.</p>`;
+ }
+ $('modalBg').classList.add('show');
+ document.body.style.overflow='hidden';
+}
+function closeModal(){$('modalBg').classList.remove('show');document.body.style.overflow='';}
+$('modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+function loadToLab(no){location.hash='#/strategy/'+no;}
+/* ---------- 전략별 백테스트 ---------- */
+const PRESETS=[
+ ['사용자안',null],['클래식 60/40',[60,40,0,0]],['올웨더',[30,55,15,0]],
+ ['영구 포트폴리오',[25,25,25,25]],['골든 버터플라이',[40,40,20,0]],
+ ['3펀드',[80,20,0,0]],['아이비',[60,30,10,0]],['버핏 90/10',[90,10,0,0]]];
+const state={alloc:[60,40,0,0],reb:6,preset:'클래식 60/40',btType:'allocation',factors:{stockEtf:'TIGER 미국S&P500',bondEtf:'장기채 ETF',band:5,splits:40,symbol:'지수 ETF',buyMode:'amount',sellPct:10}};
+
+/* 전략 공개 시마다 이 스키마에 전용 팩터를 설계해 추가한다 */
+const FACTOR_SCHEMAS={
+ allocation:{label:'자산배분형',summary:'비중이 핵심 팩터입니다. 주식/채권 비율, 리밸런싱 주기·허용 밴드, 그리고 주식·채권을 실제로 어떤 ETF로 살지를 함께 검증합니다.',tags:['주식:채권 비중','리밸런싱 주기','허용 밴드','주식 ETF 선택','채권 ETF 선택','적립액·기간']},
+ infinite:{label:'분할매수형',summary:'진입·청산 규칙이 핵심 팩터입니다. 전체 투자금을 몇 분할로 나눌지, 어떤 종목을 살지, 수량 고정인지 금액 고정인지, 몇 % 오르면 팔지를 함께 검증합니다.',tags:['분할 수','대상 종목','수량/금액 고정','매도 목표 %','총 투자금','기간']},
+ accumulation:{label:'적립형',summary:'적립액·적립 주기·대상 ETF·기간이 핵심 팩터입니다.',tags:['월 적립액','적립 주기','대상 ETF','기간']},
+ dividend:{label:'배당형',summary:'배당수익률·배당 재투자 여부·대상 ETF·세금이 핵심 팩터입니다.',tags:['배당수익률','재투자 여부','대상 ETF','세금']}};
+function schemaOf(s){return s.cat==='적립'?FACTOR_SCHEMAS.accumulation:s.cat==='배당'?FACTOR_SCHEMAS.dividend:FACTOR_SCHEMAS.allocation;}
+function factorSummary(s){return schemaOf(s).summary;}
+function factorTags(s){return schemaOf(s).tags;}
+function renderFactorPanel(){
+ const f=state.factors;
+ if(state.btType==='allocation'){
+  $('factorPanel').innerHTML=`<div class="factor-box"><h4>60/40 전용 팩터</h4><p>비중만으로는 부족합니다. 주식과 채권을 어떤 ETF로 구현하느냐까지 정해야 백테스트 결과를 신뢰할 수 있습니다. 아래 ETF 선택은 공개 시 실제 가격 데이터와 연결됩니다.</p>
+  <div class="ctl"><label>주식 ETF</label><select id="stockEtf"><option>TIGER 미국S&P500</option><option>TIGER 미국나스닥100</option><option>KODEX 200</option></select></div>
+  <div class="ctl"><label>채권 ETF</label><select id="bondEtf"><option>장기채 ETF</option><option>단기채 ETF</option><option>종합채권 ETF</option></select></div>
+  <div class="ctl"><label>리밸런싱 허용 밴드 <output id="bandVal">±${f.band}%p</output></label><input id="band" type="range" min="0" max="15" step="1" value="${f.band}"></div>
+  <div class="factor-tags">${FACTOR_SCHEMAS.allocation.tags.map(t=>`<i>${t}</i>`).join('')}</div></div>`;
+  $('stockEtf').value=f.stockEtf;$('bondEtf').value=f.bondEtf;
+  $('stockEtf').onchange=e=>{f.stockEtf=e.target.value;bt();};
+  $('bondEtf').onchange=e=>{f.bondEtf=e.target.value;bt();};
+  $('band').oninput=e=>{f.band=+e.target.value;$('bandVal').textContent='±'+f.band+'%p';bt();};
+  $('allocWrap').style.display='';$('monCtl').style.display='';
+ }else{
+  $('factorPanel').innerHTML=`<div class="factor-box"><h4>무한매수 전용 팩터 (설계 예시)</h4><p>자산배분 비중이 아니라 분할·종목·매수 방식·매도 규칙을 검증합니다. 공개 시에는 선택 종목의 일별 가격으로 별도 엔진을 돌립니다. 지금은 샘플 가격 경로로 구조만 보여줍니다.</p>
+  <div class="ctl"><label>대상 종목</label><select id="symbol"><option>지수 ETF</option><option>대형 우량주</option><option>레버리지 ETF</option></select></div>
+  <div class="ctl"><label>분할 수 <output id="splitsVal">${f.splits}분할</output></label><input id="splits" type="range" min="10" max="60" step="5" value="${f.splits}"></div>
+  <div class="ctl"><label>매수 방식</label><select id="buyMode"><option value="amount">금액 고정</option><option value="shares">수량 고정</option></select></div>
+  <div class="ctl"><label>매도 목표 <output id="sellVal">+${f.sellPct}%</output></label><input id="sellPct" type="range" min="3" max="30" step="1" value="${f.sellPct}"></div>
+  <div class="factor-tags">${FACTOR_SCHEMAS.infinite.tags.map(t=>`<i>${t}</i>`).join('')}</div></div>`;
+  $('symbol').value=f.symbol;$('buyMode').value=f.buyMode;
+  $('symbol').onchange=e=>{f.symbol=e.target.value;bt();};
+  $('buyMode').onchange=e=>{f.buyMode=e.target.value;bt();};
+  $('splits').oninput=e=>{f.splits=+e.target.value;$('splitsVal').textContent=f.splits+'분할';bt();};
+  $('sellPct').oninput=e=>{f.sellPct=+e.target.value;$('sellVal').textContent='+'+f.sellPct+'%';bt();};
+  $('allocWrap').style.display='none';$('monCtl').style.display='none';
+ }
+}
+function runInfinite(opt,sellPct){
+ const {init=1000,years=20,fee=0.001}=opt;const f=state.factors;
+ let price=100,cash=init,shares=0,cost=0,buys=0,cycles=0;const pts=[init],yearRets=[];
+ const unit=init/f.splits;let fixedShares=null;
+ for(let y=0;y<years;y++){const start=pts[pts.length-1];
+  for(let m=0;m<12;m++){
+   price*=1+monthlyReturn('stock',y,m);
+   if(shares>0&&price>=cost/shares*(1+sellPct/100)){cash+=shares*price*(1-fee);shares=0;cost=0;buys=0;fixedShares=null;cycles++;}
+   if(cash>0&&buys<f.splits){
+    let spend;
+    if(f.buyMode==='shares'){if(fixedShares===null)fixedShares=unit/price;spend=Math.min(cash,fixedShares*price);}
+    else spend=Math.min(cash,unit);
+    if(spend>0){shares+=spend/price;cost+=spend;cash-=spend;buys++;}
+   }
+   pts.push(cash+shares*price);
+  }
+  yearRets.push(start>0?pts[pts.length-1]/start-1:0);
+ }
+ const final=pts[pts.length-1];let pk=pts[0],mdd=0,mddAt=0;
+ const dds=pts.map((v,i)=>{pk=Math.max(pk,v);const d=v/pk-1;if(d<mdd){mdd=d;mddAt=i;}return d;});
+ const mean=yearRets.reduce((a,b)=>a+b,0)/yearRets.length;
+ const vol=Math.sqrt(yearRets.reduce((a,b)=>a+(b-mean)*(b-mean),0)/yearRets.length);
+ return{final,invested:init,pts,dds,yearRets,mdd,mddAt,vol,mean,cagr:Math.pow(final/init,1/years)-1,
+  sharpe:vol>0?(mean-0.02)/vol:0,best:Math.max(...yearRets),worst:Math.min(...yearRets),
+  winRate:yearRets.filter(r=>r>0).length/yearRets.length,cycles};
+}
+function renderPresets(){
+ $('presets').innerHTML=PRESETS.map(([name])=>
+  `<button class="preset ${state.preset===name?'on':''}" data-p="${name}">${name}</button>`).join('');
+ document.querySelectorAll('#presets .preset').forEach(b=>b.onclick=()=>{
+  const p=PRESETS.find(x=>x[0]===b.dataset.p);
+  state.preset=p[0];if(p[1])state.alloc=[...p[1]];
+  renderPresets();renderAllocCtls();bt();});
+}
+function renderAllocCtls(){
+ $('allocCtls').innerHTML=ASSETS.map((a,i)=>`
+ <div class="ctl alloc-ctl"><label><span class="sw" style="background:${a.color}"></span>${a.name}
+ <output id="allocVal${i}">${state.alloc[i]}%</output></label>
+ <input type="range" min="0" max="100" step="5" value="${state.alloc[i]}" data-alloc="${i}" aria-label="${a.name} 비중"></div>`).join('');
+ document.querySelectorAll('[data-alloc]').forEach(el=>{
+  el.addEventListener('input',()=>{
+   const idx=+el.dataset.alloc,val=+el.value;
+   const others=state.alloc.map((v,i)=>i===idx?0:v);
+   const otherSum=others.reduce((a,b)=>a+b,0),remain=100-val;
+   state.alloc=state.alloc.map((v,i)=>{
+    if(i===idx)return val;
+    return otherSum>0?Math.round(others[i]/otherSum*remain):Math.round(remain/3);});
+   /* 반올림 오차 보정 */
+   let diff=100-state.alloc.reduce((a,b)=>a+b,0);
+   const adj=state.alloc.findIndex((v,i)=>i!==idx&&v+diff>=0);
+   if(adj>=0)state.alloc[adj]+=diff;
+   state.preset='사용자안';renderPresets();
+   ASSETS.forEach((a,i)=>{const o=$('allocVal'+i);if(o)o.textContent=state.alloc[i]+'%';
+    const s=document.querySelector(`[data-alloc="${i}"]`);if(s&&i!==idx)s.value=state.alloc[i];});
+   bt();
+  });});
+}
+document.querySelectorAll('#rebSeg button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#rebSeg button').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');state.reb=+b.dataset.reb;bt();});
+function btOpt(){
+ return{init:+$('init').value,mon:+$('mon').value,years:+$('yr').value,
+  reb:state.reb,fee:+$('fee').value/10000};
+}
+function bt(){
+ const opt=btOpt();
+ $('initVal').textContent=fmt(opt.init)+'만원';
+ $('monVal').textContent=opt.mon+'만원';
+ $('yrVal').textContent=opt.years+'년';
+ $('feeVal').textContent=(opt.fee*100).toFixed(2)+'%';
+ const alloc=state.alloc.map(a=>a/100);
+ const s=state.btType==='infinite'?runInfinite(opt,state.factors.sellPct):run(alloc,opt);
+ $('kFinal').textContent=fmt(s.final)+'만원';
+ $('kInvested').textContent=state.btType==='infinite'?('총 투자금 '+fmt(s.invested)+'만원 · 매도 사이클 '+s.cycles+'회 · '+state.factors.splits+'분할'):'총 투입금 '+fmt(s.invested)+'만원 · 수익 '+fmt(s.final-s.invested)+'만원';
+ $('kCagr').textContent=pct(s.cagr,2);
+ $('kMdd').textContent=pct(s.mdd,2);
+ $('kMddWhen').textContent=(s.mddAt/12).toFixed(1)+'년차에 기록';
+ $('kVol').textContent=pct(s.vol,2);
+ $('kSharpe').textContent=s.sharpe.toFixed(2);
+ $('kBestWorst').innerHTML=`<span class="pos">${pct(s.best)}</span> / <span class="neg">${pct(s.worst)}</span>`;
+ $('kWinRate').textContent='상승한 해 '+pct(s.winRate,0)+' ('+s.yearRets.filter(r=>r>0).length+'/'+opt.years+'년)';
+ drawChart('cv',s.pts,{color:'#00a651',fill:'rgba(0,166,81,.13)',fmtY:v=>fmt(v)});
+ drawChart('dd',s.dds.map(d=>d*100),{color:'#e5484d',fill:'rgba(229,72,77,.13)',fmtY:v=>v.toFixed(0)+'%'});
+ const recent=s.yearRets.slice(-15),startYear=opt.years-recent.length;
+ $('years').innerHTML=recent.map((r,i)=>`
+  <div class="year"><b class="${r>=0?'pos':'neg'}">${pct(r,0)}</b>
+  <div class="bar" style="height:${Math.max(4,Math.abs(r)*300)}px;background:${r>=0?'#00a651':'#e5484d'}"></div>
+  ${startYear+i+1}년차</div>`).join('');
+ $('compareTitle').textContent=state.btType==='infinite'?'매도 목표 비교':'포트폴리오 비교';
+ $('compareSub').textContent=state.btType==='infinite'?'같은 분할·종목·매수 방식에서 매도 목표만 바꿔 비교합니다.':'같은 기간·적립 조건에서 대표 자산배분과 내 조합을 나란히 비교합니다.';
+ const rows=state.btType==='infinite'
+  ?[5,10,15].map(v=>['매도 목표 +'+v+'%',state.factors.symbol+' · '+state.factors.splits+'분할 · '+(state.factors.buyMode==='amount'?'금액 고정':'수량 고정'),v,v===state.factors.sellPct])
+  :[['내 조합',state.alloc.map((a,i)=>a>0?ASSETS[i].name+' '+a+'%':'').filter(Boolean).join(' · ')+' · '+state.factors.stockEtf+' / '+state.factors.bondEtf,alloc,true],
+  ...PRESETS.slice(1).map(([name,a])=>[name,a.map((v,i)=>v>0?ASSETS[i].name+' '+v+'%':'').filter(Boolean).join(' · '),a.map(v=>v/100),false])];
+ $('compare').innerHTML=rows.map(([name,comp,a,me])=>{
+  const p=me?s:(state.btType==='infinite'?runInfinite(opt,a):run(a,opt));
+  return `<tr class="${me?'me':''}"><td><b>${name}</b>${me?' ★':''}</td><td style="text-align:left;color:var(--mut);font-size:12.5px">${comp}</td>
+  <td>${fmt(p.final)}만원</td><td class="${p.cagr>=0?'pos':'neg'}">${pct(p.cagr,2)}</td>
+  <td class="neg">${pct(p.mdd,1)}</td><td>${pct(p.vol,1)}</td><td>${p.sharpe.toFixed(2)}</td></tr>`;}).join('');
+}
+['init','mon','yr','fee'].forEach(id=>$(id).addEventListener('input',bt));
+renderPresets();renderAllocCtls();bt();
+/* ---------- 히어로 대시보드 ---------- */
 (function(){
-  "use strict";
-
-  /* ---------- 공통 포맷 ---------- */
-  function fmtMan(v){ /* 만원 단위 값을 읽기 좋게 */
-    if(!isFinite(v)) return "–";
-    var neg = v < 0; v = Math.abs(v);
-    var s;
-    if(v >= 10000){
-      var eok = v / 10000;
-      s = (eok >= 100 ? Math.round(eok).toLocaleString("ko-KR")
-                      : (Math.round(eok*10)/10).toLocaleString("ko-KR")) + "억원";
-    } else if(v >= 100){
-      s = Math.round(v).toLocaleString("ko-KR") + "만원";
-    } else {
-      s = (Math.round(v*10)/10).toLocaleString("ko-KR") + "만원";
-    }
-    return (neg ? "−" : "") + s;
-  }
-  function num(id){
-    var el = document.getElementById(id);
-    var v = parseFloat(el.value);
-    return isFinite(v) ? v : 0;
-  }
-  function pct(v, digits){
-    return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(digits == null ? 1 : digits) + "%";
-  }
-
-  /* ---------- SVG 라인/영역 차트 ---------- */
-  function lineChart(el, series, labels){
-    /* series: [{color, values[], fill?}] labels: x축 라벨 배열 (값 개수와 동일) */
-    var W = 720, H = 260, padL = 36, padR = 36, padT = 18, padB = 30;
-    var all = [];
-    series.forEach(function(s){ all = all.concat(s.values); });
-    var max = Math.max.apply(null, all.concat([0]));
-    var min = Math.min.apply(null, all.concat([0]));
-    if(max === min) max = min + 1;
-    var n = labels.length;
-    function X(i){ return padL + (W - padL - padR) * (n === 1 ? 0.5 : i / (n - 1)); }
-    function Y(v){ return padT + (H - padT - padB) * (1 - (v - min) / (max - min)); }
-    var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">';
-    /* 0선 */
-    if(min < 0){
-      out += '<line x1="' + padL + '" x2="' + (W-padR) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="#dcecdf" stroke-width="1.5"/>';
-    }
-    series.forEach(function(s){
-      var pts = s.values.map(function(v,i){ return X(i).toFixed(1) + "," + Y(v).toFixed(1); }).join(" ");
-      if(s.fill){
-        out += '<polygon points="' + X(0).toFixed(1) + "," + Y(Math.max(min,0)).toFixed(1) + " " + pts + " " +
-               X(n-1).toFixed(1) + "," + Y(Math.max(min,0)).toFixed(1) + '" fill="' + s.color + '" opacity="0.16"/>';
-      }
-      out += '<polyline points="' + pts + '" fill="none" stroke="' + s.color + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
-      var last = s.values[n-1];
-      out += '<circle cx="' + X(n-1).toFixed(1) + '" cy="' + Y(last).toFixed(1) + '" r="4.5" fill="' + s.color + '"/>';
-    });
-    /* x 라벨: 최대 8개만 */
-    var step = Math.ceil(n / 8);
-    for(var i = 0; i < n; i += step){
-      out += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="13" fill="#5a7263" font-weight="600">' + labels[i] + '</text>';
-    }
-    if((n - 1) % step !== 0){
-      out += '<text x="' + X(n-1).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="13" fill="#5a7263" font-weight="600">' + labels[n-1] + '</text>';
-    }
-    out += '</svg>';
-    el.innerHTML = out;
-  }
-
-  /* ---------- 백테스트 ---------- */
-  var BT = [
-    {year:2020, ret:18.40}, {year:2021, ret:28.71}, {year:2022, ret:-18.11},
-    {year:2023, ret:26.29}, {year:2024, ret:25.02}, {year:2025, ret:17.88}
-  ];
-  function runBacktest(){
-    var initial = Math.max(0, num("bt-initial"));
-    var yearly  = Math.max(0, num("bt-yearly"));
-    var lump = initial, dca = initial, paid = initial;
-    var labels = ["2019말"], lumpSeries = [lump], dcaSeries = [dca], paidSeries = [paid];
-    var rows = "";
-    BT.forEach(function(d){
-      dca += yearly; paid += yearly;               /* 연초 적립 후 그해 수익률 적용 */
-      lump *= (1 + d.ret/100);
-      dca  *= (1 + d.ret/100);
-      labels.push(String(d.year));
-      lumpSeries.push(lump); dcaSeries.push(dca); paidSeries.push(paid);
-      rows += "<tr><td>" + d.year + "</td>" +
-        '<td class="' + (d.ret >= 0 ? "pos" : "neg") + '">' + pct(d.ret, 2) + "</td>" +
-        "<td>" + fmtMan(lump) + "</td><td>" + fmtMan(dca) + "</td><td>" + fmtMan(paid) + "</td></tr>";
-    });
-    document.getElementById("bt-table").innerHTML = rows;
-    lineChart(document.getElementById("bt-chart"), [
-      {color:"#c9d8cd", values:paidSeries},
-      {color:"#e0a800", values:dcaSeries},
-      {color:"#1e9e57", values:lumpSeries, fill:true}
-    ], labels);
-    var growth = BT.reduce(function(acc,d){ return acc * (1 + d.ret/100); }, 1);
-    document.getElementById("bt-lump-final").textContent = fmtMan(lump);
-    document.getElementById("bt-dca-final").textContent  = fmtMan(dca);
-    document.getElementById("bt-cum").textContent  = pct((growth - 1) * 100, 1);
-    document.getElementById("bt-cagr").textContent = pct((Math.pow(growth, 1/BT.length) - 1) * 100, 1);
-  }
-
-  /* ---------- 복리 ---------- */
-  function runCompound(){
-    var p = Math.max(0, num("cp-principal"));
-    var r = num("cp-rate") / 100;
-    var years = Math.min(60, Math.max(1, Math.round(num("cp-years"))));
-    var values = [p], labels = ["지금"];
-    var v = p;
-    for(var y = 1; y <= years; y++){
-      v *= (1 + r);
-      values.push(v);
-      labels.push(y + "년");
-    }
-    document.getElementById("cp-final").textContent = fmtMan(v);
-    document.getElementById("cp-gain").textContent  = fmtMan(v - p);
-    document.getElementById("cp-mult").textContent  = p > 0 ? (Math.round(v/p*100)/100).toLocaleString("ko-KR") + "배" : "–";
-    lineChart(document.getElementById("cp-chart"),
-      [{color:"#1e9e57", values:values, fill:true}], labels);
-  }
-
-  /* ---------- 적립식 ---------- */
-  function runDca(){
-    var monthly = Math.max(0, num("dc-monthly"));
-    var r = num("dc-rate") / 100;
-    var years = Math.min(60, Math.max(1, Math.round(num("dc-years"))));
-    var goal = Math.max(0, num("dc-goal"));
-    var rm = Math.pow(1 + r, 1/12) - 1;            /* 월 환산 수익률 */
-    var bal = 0, paid = 0;
-    var balSeries = [0], paidSeries = [0], labels = ["지금"];
-    for(var y = 1; y <= years; y++){
-      for(var m = 0; m < 12; m++){
-        bal = (bal + monthly) * (1 + rm);          /* 월초 납입 */
-        paid += monthly;
-      }
-      balSeries.push(bal); paidSeries.push(paid); labels.push(y + "년");
-    }
-    document.getElementById("dc-final").textContent = fmtMan(bal);
-    document.getElementById("dc-paid").textContent  = fmtMan(paid);
-    document.getElementById("dc-gain").textContent  = fmtMan(bal - paid);
-    /* 목표 달성에 필요한 월 적립액: 연금 미래가치 역산 */
-    var months = years * 12, needed;
-    if(goal <= 0){ needed = 0; }
-    else if(Math.abs(rm) < 1e-9){ needed = goal / months; }
-    else { needed = goal * rm / ((Math.pow(1 + rm, months) - 1) * (1 + rm)); }
-    document.getElementById("dc-needed").textContent = fmtMan(needed) + " /월";
-    lineChart(document.getElementById("dc-chart"), [
-      {color:"#c9d8cd", values:paidSeries},
-      {color:"#1e9e57", values:balSeries, fill:true}
-    ], labels);
-  }
-
-  /* ---------- 리밸런싱 ---------- */
-  var rebalBox = document.getElementById("rebal-rows");
-  function addRebalRow(name, current, target){
-    var row = document.createElement("div");
-    row.className = "rebal-row";
-    row.innerHTML =
-      '<input type="text" class="r-name" aria-label="자산 이름" />' +
-      '<input type="number" class="r-cur" min="0" step="10" aria-label="현재 금액 (만원)" />' +
-      '<input type="number" class="r-tgt" min="0" max="100" step="1" aria-label="목표 비중 (%)" />' +
-      '<span class="diff flat">–</span>' +
-      '<button type="button" class="icon-btn" aria-label="이 자산 삭제">×</button>';
-    row.querySelector(".r-name").value = name;
-    row.querySelector(".r-cur").value = current;
-    row.querySelector(".r-tgt").value = target;
-    row.querySelector(".icon-btn").addEventListener("click", function(){
-      row.remove(); runRebal();
-    });
-    row.addEventListener("input", runRebal);
-    rebalBox.appendChild(row);
-  }
-  function runRebal(){
-    var rows = Array.prototype.slice.call(rebalBox.querySelectorAll(".rebal-row"));
-    var total = 0, targetSum = 0;
-    var data = rows.map(function(row){
-      var cur = parseFloat(row.querySelector(".r-cur").value) || 0;
-      var tgt = parseFloat(row.querySelector(".r-tgt").value) || 0;
-      total += cur; targetSum += tgt;
-      return {row:row, cur:cur, tgt:tgt};
-    });
-    data.forEach(function(d){
-      var diffEl = d.row.querySelector(".diff");
-      var diff = total * d.tgt / 100 - d.cur;
-      if(Math.abs(diff) < 0.5){
-        diffEl.textContent = "조정 없음";
-        diffEl.className = "diff flat";
-      } else if(diff > 0){
-        diffEl.textContent = fmtMan(diff) + " 매수";
-        diffEl.className = "diff buy";
-      } else {
-        diffEl.textContent = fmtMan(-diff) + " 매도";
-        diffEl.className = "diff sell";
-      }
-    });
-    document.getElementById("rebal-total").textContent = fmtMan(total);
-    document.getElementById("rebal-sum").textContent =
-      (Math.round(targetSum*10)/10).toLocaleString("ko-KR") + "%";
-    var warn = document.getElementById("rebal-warn");
-    if(rows.length && Math.abs(targetSum - 100) > 0.01){
-      warn.textContent = "목표 비중 합계가 100%가 아닙니다 (현재 " +
-        (Math.round(targetSum*10)/10).toLocaleString("ko-KR") +
-        "%). 합계가 100%가 되도록 조정하면 매수·매도 금액이 맞아떨어집니다.";
-      warn.classList.add("show");
-    } else {
-      warn.classList.remove("show");
-    }
-  }
-  document.getElementById("rebal-add").addEventListener("click", function(){
-    addRebalRow("새 자산", 0, 0); runRebal();
-  });
-
-  /* ---------- 연결 & 초기 실행 ---------- */
-  ["bt-initial","bt-yearly"].forEach(function(id){
-    document.getElementById(id).addEventListener("input", runBacktest);
-  });
-  ["cp-principal","cp-rate","cp-years"].forEach(function(id){
-    document.getElementById(id).addEventListener("input", runCompound);
-  });
-  ["dc-monthly","dc-rate","dc-years","dc-goal"].forEach(function(id){
-    document.getElementById(id).addEventListener("input", runDca);
-  });
-
-  addRebalRow("주식", 700, 60);
-  addRebalRow("채권", 200, 30);
-  addRebalRow("현금", 100, 10);
-
-  runBacktest();
-  runCompound();
-  runDca();
-  runRebal();
+ const s=run([.6,.4,0,0],{init:1000,mon:50,years:20,reb:6,fee:0.001});
+ drawChart('heroChart',s.pts,{color:'#2ee06f',fill:'rgba(46,224,111,.16)',dark:true,fmtY:v=>fmt(v)});
+ $('heroCagr').textContent=pct(s.cagr,2);
+ $('heroMdd').textContent=pct(s.mdd,1);
+ $('heroSharpe').textContent=s.sharpe.toFixed(2);
 })();
-</script>
-</body>
-</html>
+window.addEventListener('resize',()=>{bt();});
+/* ---------- SPA 라우터: 홈=모두, 원칙/전략/아티클=각 페이지만, 백테스트는 전략 상세 안 ---------- */
+const PAGES={home:['top','principles','strategies','archive'],principles:['principles'],strategies:['strategies'],articles:['archive'],detail:['strategy-detail']};
+function showPage(name){
+ const show=PAGES[name]||PAGES.home;
+ ['top','principles','strategies','archive','strategy-detail'].forEach(id=>{const el=$(id);if(el)el.style.display=show.includes(id)?'':'none';});
+ document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===name||(name==='detail'&&a.dataset.nav==='strategies')));
+ window.scrollTo(0,0);
+}
+function openStrategyDetail(no){
+ const s=stratData[no-1];if(!s||!s.open){location.hash='#/strategies';return;}
+ $('detailHead').innerHTML=`<span class="badge prev">미리보기 오픈 · ${s.cat}</span>
+ <h2 style="margin:10px 0 6px">#${s.no} ${s.name}</h2><p class="sub">${s.desc}</p>
+ <div class="metrics" style="margin-top:14px">
+ <div><b class="pos">${pct(s.sim.cagr)}</b><span>CAGR (20년 샘플)</span></div>
+ <div><b class="neg">${pct(s.sim.mdd)}</b><span>최대 낙폭 MDD</span></div>
+ <div><b>${s.sim.sharpe.toFixed(2)}</b><span>샤프 비율</span></div>
+ <div><b>${pct(s.sim.winRate,0)}</b><span>상승한 해 비율</span></div></div>
+ <h4>자산 구성</h4><div class="alloc-rows">${s.alloc.map((a,i)=>`<div class="alloc-row"><span>${ASSETS[i].name}</span><div class="track"><i style="width:${a*100}%;background:${ASSETS[i].color}"></i></div><span>${Math.round(a*100)}%</span></div>`).join('')}</div>
+ <h4>따라하는 방법</h4><ol class="steps"><li>위 비중대로 자산을 나눠 담습니다.</li><li>월 적립일을 정해 같은 날 꾸준히 넣습니다.</li><li>반기마다 목표 비중으로 되돌립니다(리밸런싱).</li><li>규칙을 바꾸고 싶으면 아래 이 전략 전용 백테스트에서 먼저 검증하세요.</li></ol>`;
+ // move backtest section into detail
+ const btSec=$('backtest');$('detailBacktest').appendChild(btSec);btSec.style.display='';
+ state.btType='allocation';$('btStrategy').value='allocation';renderFactorPanel();
+ state.alloc=s.alloc.map(a=>Math.round(a*100));state.preset='';renderPresets();renderAllocCtls();bt();
+ showPage('detail');$('strategy-detail').style.display='';
+}
+function route(){
+ const h=location.hash||'#/home';
+ const m=h.match(/^#\/strategy\/(\d+)$/);
+ if(m){openStrategyDetail(+m[1]);return;}
+ const name={'#/home':'home','#/principles':'principles','#/strategies':'strategies','#/articles':'articles','':'home'}[h]||'home';
+ // backtest standalone never shown; it lives in strategy detail
+ showPage(name);$('backtest').style.display='none';$('strategy-detail').style.display='none';
+}
+window.addEventListener('hashchange',route);route();
+</script></body></html>
